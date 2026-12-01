@@ -1,0 +1,4 @@
+# 开发与自检依赖
+-r requirements.txt
+pytest>=8.0
+playwright>=1.44   # 采集真实渲染截图（scripts/capture_skeleton_screenshots.py）

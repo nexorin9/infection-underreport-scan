@@ -1,0 +1,124 @@
+$ /Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_086_20261130_111904/infection-underreport-scan/.venv/bin/python -m infection_scan.cli scan --sample tests/samples/语料_主集_真实形态.xlsx --out out/verdicts.csv
+# 工作目录：/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_086_20261130_111904/infection-underreport-scan
+# 采集时刻：2026-12-01 16:23:26
+# 退出码：0
+# —— 以下为该命令的真实终端输出（未编辑）——
+来源：语料_主集_真实形态.xlsx
+取数判定：表头行：第 2 行
+本批可用：是
+可用病例事实：406 条；判定行：406 条 → out/verdicts.csv
+待人工处理：111 条 → out/pending_ingest.csv
+  complete: 308
+  conflict: 11
+  undetermined: 87
+  ! FILE_MISSING_VALUE 第 115 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 127 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 132 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 145 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 150 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 160 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 175 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 176 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 185 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 193 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 197 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 212 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 213 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 225 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 234 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 238 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 249 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 252 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 263 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 271 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 274 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 276 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 289 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 294 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 305 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 322 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 324 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 338 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 343 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 348 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 358 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 359 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 373 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 383 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 388 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 402 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 406 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 414 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 425 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 428 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 442 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 448 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 456 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 457 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 469 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 470 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 485 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 492 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 500 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 517 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 519 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 532 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 543 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 548 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 559 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 563 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 573 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 586 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 589 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 604 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 605 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 608 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 617 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 628 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 629 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 641 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 643 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 649 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 658 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 670 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 672 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 684 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 692 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 697 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 707 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 711 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 723 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 735 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 738 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 754 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 758 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 768 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 778 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 779 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_MISSING_VALUE 第 791 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_EMPTY_ROW 第 799 行  空值行：无任何有效字段
+  ! FILE_MISSING_VALUE 第 807 行 病原体名称 必填字段为空：病原体名称
+  ! FILE_DUPLICATE_ROW 第 131 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0072> / 粪肠球菌 / 2026-06-02 / 哌拉西林他唑巴坦
+  ! FILE_DUPLICATE_ROW 第 157 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0085> / 奇异变形杆菌 / 2026-01-26 / 
+  ! FILE_DUPLICATE_ROW 第 182 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0098> / 结核分枝杆菌 / 2026-06-05 / 美罗培南
+  ! FILE_DUPLICATE_ROW 第 204 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0111> / 蜡样芽孢杆菌 / 2026-01-26 / 
+  ! FILE_DUPLICATE_ROW 第 230 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0124> / 热带念珠菌 / 2026-04-17 / 
+  ! FILE_DUPLICATE_ROW 第 253 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0137> / 阴沟肠杆菌 / 2026-04-09 / 磷霉素
+  ! FILE_DUPLICATE_ROW 第 304 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0163> / 蜡样芽孢杆菌 / 2026-03-15 / 甲硝唑
+  ! FILE_DUPLICATE_ROW 第 335 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0176> / 大肠埃希菌 / 2026-01-08 / 
+  ! FILE_DUPLICATE_ROW 第 355 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0189> / 热带念珠菌 / 2026-02-07 / 左氧氟沙星
+  ! FILE_DUPLICATE_ROW 第 381 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0202> / 大肠埃希菌 / 2026-05-21 / 甲硝唑
+  ! FILE_DUPLICATE_ROW 第 408 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0215> / 白色念珠菌 / 2026-05-28 / 
+  ! FILE_DUPLICATE_ROW 第 432 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0228> / 嗜麦芽窄食单胞菌 / 2026-03-08 / 
+  ! FILE_DUPLICATE_ROW 第 484 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0254> / 凝固酶阴性葡萄球菌 / 2026-02-06 / 头孢曲松
+  ! FILE_DUPLICATE_ROW 第 513 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0267> / 嗜麦芽窄食单胞菌 / 2026-04-23 / 磷霉素
+  ! FILE_DUPLICATE_ROW 第 544 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0280> / 铜绿假单胞菌 / 2026-02-14 / 亚胺培南
+  ! FILE_DUPLICATE_ROW 第 567 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0293> / 鲍氏不动杆菌 / 2026-01-28 / 
+  ! FILE_DUPLICATE_ROW 第 593 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0306> / 大肠埃希菌 / 2026-02-11 / 磷霉素
+  ! FILE_DUPLICATE_ROW 第 620 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0319> / 肺炎克雷伯菌 / 2026-01-15 / 磷霉素
+  ! FILE_DUPLICATE_ROW 第 669 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0345> / 阪崎肠杆菌 / 2026-04-24 / 
+  ! FILE_DUPLICATE_ROW 第 694 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0358> / 鲍氏不动杆菌 / 2026-01-31 / 
+  ! FILE_DUPLICATE_ROW 第 717 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0371> / 阪崎肠杆菌 / 2026-06-05 / 替加环素
+  ! FILE_DUPLICATE_ROW 第 746 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0384> / 大肠埃希菌 / 2026-01-26 / 亚胺培南
+  ! FILE_DUPLICATE_ROW 第 772 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0397> / 大肠埃希菌 / 2026-04-14 / 
+  ! FILE_DUPLICATE_ROW 第 795 行  重复行（标本号+病原体+送检日期+药物）：<SPECIMEN_NO_0410> / 嗜麦芽窄食单胞菌 / 2026-01-10 / 哌拉西林他唑巴坦

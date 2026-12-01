@@ -1,0 +1,8 @@
+# 运行期依赖
+# 出站写回客户端（httpx）与常驻服务（FastAPI/uvicorn）的依赖均已落地。
+openpyxl>=3.1,<4
+# 出站写回：HTTP 客户端（POST 到院感监测系统上报接口）
+httpx>=0.27,<1
+# 常驻服务：REST（确认门）+ SSE（判定链逐步推送）
+fastapi>=0.110,<1
+uvicorn>=0.27,<1

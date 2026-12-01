@@ -1,0 +1,5 @@
+﻿case_key,period,dept_code,dept_name,status,episode_count,receipt,pathogen_names,replay_command
+146075970801fa32#1,2026-01,0301,呼吸内科,reported,1,RCPT-DEMO-32#1,铜绿假单胞菌,python -m infection_scan.cli replay --case-key 146075970801fa32#1
+45628e8e5d5770b1#1,2026-01,0301,呼吸内科,reported,1,RCPT-DEMO-b1#1,流感病毒,python -m infection_scan.cli replay --case-key 45628e8e5d5770b1#1
+5d4bb5e2cfc5a5aa#2,2026-01,0402,神经内科,reported,1,RCPT-DEMO-aa#2,鲍氏不动杆菌,python -m infection_scan.cli replay --case-key 5d4bb5e2cfc5a5aa#2
+782a62baf8b1e06c#3,2026-01,1001,急诊医学科,reported,1,RCPT-DEMO-6c#3,鲍氏不动杆菌,python -m infection_scan.cli replay --case-key 782a62baf8b1e06c#3

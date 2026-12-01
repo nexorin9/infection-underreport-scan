@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医院感染监测漏报筛查系统</title>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body data-view-state="ready">
+
+<!-- ==========================================================================
+     图标精灵（本地 Lucide，ISC；stroke="currentColor" 继承 CSS 令牌）
+     不用 CDN、不用 emoji；<use> 引用，图标随字号走。
+     ========================================================================== -->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-rows-3" viewBox="0 0 24 24"><path d="M21 5H3"/><path d="M21 12H3"/><path d="M21 19H3"/></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+  <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+  <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+  <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a4 4 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-circle-dashed" viewBox="0 0 24 24"><path d="M10.1 2.2a2 2 0 0 1 3.8 0"/><path d="M21.8 10.1a2 2 0 0 1 0 3.8"/><path d="M13.9 21.8a2 2 0 0 1-3.8 0"/><path d="M2.2 13.9a2 2 0 0 1 0-3.8"/></symbol>
+  <symbol id="i-loader-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-file-clock" viewBox="0 0 24 24"><path d="M16 22h2a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><circle cx="8" cy="16" r="6"/><path d="M9.5 17.5 8 16.25V14"/></symbol>
+  <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#candidate-region">跳到候选表格</a>
+
+<!-- ======================= 顶栏：品牌 + 三入口 + 事件流 + 角色 ======================= -->
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="topbar__mark" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"/></svg></span>
+    <span class="topbar__name">医院感染监测漏报筛查系统</span>
+  </div>
+
+  <nav class="topnav" aria-label="主视图">
+    <button type="button" class="topnav__item is-current" data-view-target="candidates" aria-current="page">
+      <svg class="icon" aria-hidden="true"><use href="#i-rows-3"/></svg><span>漏报候选</span>
+    </button>
+    <button type="button" class="topnav__item" data-view-target="ledger">
+      <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>上报台账</span>
+    </button>
+    <button type="button" class="topnav__item" data-view-target="report">
+      <svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg><span>监测周报</span>
+    </button>
+  </nav>
+
+  <div class="topbar__right">
+    <p class="stream-chip" id="stream-chip" role="status" data-stream-state="idle">
+      <svg class="icon" aria-hidden="true"><use href="#i-circle-dashed"/></svg><span id="stream-text">事件流 · 未连接</span>
+    </p>
+    <button type="button" class="pending-chip" id="pending-chip"
+            data-alert-state="clear" aria-expanded="false" aria-controls="alert-region"
+            title="写回失败待重投的上报清单">
+      <svg class="icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span id="pending-count">写回失败待重投 0 条</span>
+    </button>
+    <span class="user-chip">
+      <svg class="icon" aria-hidden="true"><use href="#i-user-round"/></svg><span>院感科 · 监测员</span>
+    </span>
+  </div>
+</header>
+
+<!-- ======================= 顶部告警区：待重投的上报（色 + 图标 + 文字） ======================= -->
+<section class="alert-region" id="alert-region" aria-labelledby="alert-title" hidden>
+  <header class="alert-region__head">
+    <h2 class="alert-region__title" id="alert-title">
+      <svg class="icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg>
+      上报未成功 · 待重投
+    </h2>
+    <p class="alert-region__desc">下列候选已由院感医师确认，但写回院感监测系统没有成功。错误码与建议动作见每条。</p>
+  </header>
+  <ul class="alert-list" id="alert-list">
+    <li class="alert-list__empty" id="alert-empty">当前没有待重投的上报。</li>
+  </ul>
+</section>
+
+<main class="page">
+
+  <!-- ======================= 视图一：漏报候选（主屏唯一主角） ======================= -->
+  <section class="view view--candidates" data-view-panel="candidates" aria-labelledby="view-candidates-title">
+
+  <!-- ======================= 页头：标题 + 筛选 + 漏报率读数 ======================= -->
+  <div class="page__head">
+    <div class="page__title-group">
+      <h1 class="page__title" id="view-candidates-title">漏报候选筛查</h1>
+      <p class="page__desc">按监测月份核对病原学回报与五个监测要素的齐备性，找出「该上报而未上报」的病例。</p>
+    </div>
+
+    <div class="page__filters">
+      <div class="field">
+        <label class="field__label" for="f-dept"><svg class="icon" aria-hidden="true"><use href="#i-building-2"/></svg>科室</label>
+        <div class="field__control">
+          <select id="f-dept" class="input">
+            <option value="">全部科室</option>
+          </select>
+          <svg class="field__caret" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="f-period"><svg class="icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>监测月份</label>
+        <div class="field__control">
+          <select id="f-period" class="input">
+            <option value="">全部月份</option>
+          </select>
+          <svg class="field__caret" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="readout">
+      <p class="readout__label">本周漏报率</p>
+      <p class="readout__value">—</p>
+      <p class="readout__basis">WS/T 312—2023 §6.2.2 · 口径 v1</p>
+    </div>
+  </div>
+
+  <!-- ======================= 三栏工作区 ======================= -->
+  <div class="workbench">
+
+    <!-- ---------- 左栏（主角）：候选表格 ---------- -->
+    <section class="panel panel--table" aria-labelledby="candidate-title">
+      <header class="panel__head">
+        <div class="panel__title-group">
+          <h2 class="panel__title" id="candidate-title">漏报候选</h2>
+          <span class="panel__count" id="candidate-count">读取中…</span>
+        </div>
+
+        <div class="panel__toolbar">
+          <div class="field field--inline">
+            <label class="sr-only" for="f-search">在本页搜索病例键</label>
+            <span class="field__icon" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+            <input id="f-search" class="input input--search" type="search"
+                   placeholder="在本页搜病例键" title="只筛当前页；换页再搜">
+          </div>
+          <div class="field field--inline">
+            <label class="sr-only" for="f-status">按状态筛选</label>
+            <span class="field__icon" aria-hidden="true"><svg class="icon"><use href="#i-filter"/></svg></span>
+            <div class="field__control">
+              <select id="f-status" class="input">
+                <option value="">全部状态</option>
+              </select>
+              <svg class="field__caret" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </div>
+          </div>
+          <div class="field field--inline">
+            <label class="sr-only" for="f-operator">当前操作人</label>
+            <span class="field__icon" aria-hidden="true"><svg class="icon"><use href="#i-user-round"/></svg></span>
+            <input id="f-operator" class="input input--operator" type="text"
+                   placeholder="操作人（工号/姓名）" title="写回上报要留痕，操作人从这里带">
+          </div>
+          <button type="button" class="btn" id="btn-refresh">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>刷新</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="table-region" id="candidate-region" aria-busy="false">
+
+        <!-- 默认态：满数据（行由 app.js 按 /api/candidates 的返回渲染） -->
+        <div class="table-wrap" data-state="ready">
+          <table class="table">
+            <caption class="sr-only">漏报候选清单，含病例键、科室、要素结论、依据条款号与状态</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-key">病例键</th>
+                <th scope="col" class="col-num">住院次数</th>
+                <th scope="col" class="col-dept">科室</th>
+                <th scope="col" class="col-gap">缺口要素</th>
+                <th scope="col" class="col-verdict">判定结论</th>
+                <th scope="col" class="col-basis">依据条款号</th>
+                <th scope="col" class="col-status">状态</th>
+                <th scope="col" class="col-action">操作</th>
+              </tr>
+            </thead>
+            <tbody id="candidate-body">
+              <tr class="table__row table__row--placeholder" id="candidate-placeholder">
+                <td class="table__cell" colspan="8">正在取候选列表…</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 分页条：候选条数超过一页时出现（每页 50 条） -->
+          <div class="pager" id="pager" hidden>
+            <p class="pager__summary" id="pager-summary">—</p>
+            <div class="pager__controls">
+              <button type="button" class="btn btn--sm" id="btn-prev" aria-disabled="true"
+                      title="已是第一页">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span>上一页</span>
+              </button>
+              <button type="button" class="btn btn--sm" id="btn-next" aria-disabled="true"
+                      title="已是最后一页">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span>下一页</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 加载态：骨架屏（aria-busy 表达取数中） -->
+        <div class="skeleton" data-state="loading" aria-hidden="true">
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--mid"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--wide"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--mid"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--wide"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--mid"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--wide"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--mid"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--wide"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--mid"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--wide"></span></div>
+        </div>
+
+        <!-- 空态：给下一步动作，不写「暂无数据」 -->
+        <div class="state-block is-empty" data-state="empty">
+          <span class="state-block__icon" aria-hidden="true"><svg class="icon"><use href="#i-folder-open"/></svg></span>
+          <p class="state-block__title" id="empty-title">这个筛选条件下还没有候选</p>
+          <p class="state-block__desc" id="empty-desc">把检验科导出的 xlsx / csv 放进投递目录，或配置只读数据库视图让服务直接读 LIS。</p>
+          <p class="state-block__code" id="empty-inbox"></p>
+          <button type="button" class="btn btn-primary" id="btn-reset-filter">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span>清空筛选，看全部候选</span>
+          </button>
+        </div>
+
+        <!-- 错态：给稳定错误码与可执行建议 -->
+        <div class="state-block is-error" data-state="error">
+          <span class="state-block__icon" aria-hidden="true"><svg class="icon"><use href="#i-triangle-alert"/></svg></span>
+          <p class="state-block__title" id="error-title">读取候选列表失败</p>
+          <p class="state-block__code" id="error-code">错误码 <code class="mono" id="error-code-value">—</code></p>
+          <p class="state-block__desc" id="error-message">—</p>
+          <p class="state-block__desc" id="error-hint">—</p>
+          <button type="button" class="btn" id="btn-retry">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>重试</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 中栏：判定链进度带 ---------- -->
+    <section class="panel panel--chain" aria-labelledby="chain-title">
+      <header class="panel__head">
+        <div class="panel__title-group">
+          <h2 class="panel__title" id="chain-title">判定链</h2>
+          <span class="panel__count">五要素</span>
+        </div>
+      </header>
+
+      <!-- 五要素顺序固定：诊断 → 培养 → 手术 → 抗菌药物 → 体温（与后端判定链执行顺序一致）。
+           data-element 是事件里的要素名，SSE 到达时按它定位方块。 -->
+      <ol class="chain" id="chain">
+        <li class="chain__step" data-state="idle" data-element="诊断">
+          <span class="chain__icon" aria-hidden="true"><svg class="icon"><use href="#i-stethoscope"/></svg></span>
+          <div class="chain__body">
+            <p class="chain__name">诊断</p>
+            <p class="chain__verdict">未开始</p>
+            <p class="chain__meta"><span class="chain__ms">—</span><span class="chain__basis">—</span></p>
+            <div class="chain__detail" id="chain-detail-diagnosis" hidden>
+              <p class="chain__detail-title">来源视图</p>
+              <ul class="chain__sources"></ul>
+              <p class="chain__detail-note" hidden></p>
+            </div>
+          </div>
+          <button type="button" class="chain__toggle" aria-expanded="false"
+                  aria-controls="chain-detail-diagnosis" aria-label="展开该步的来源视图清单">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <span class="chain__flag" aria-hidden="true"><svg class="icon"><use href="#i-circle-dashed"/></svg></span>
+        </li>
+        <li class="chain__step" data-state="idle" data-element="培养">
+          <span class="chain__icon" aria-hidden="true"><svg class="icon"><use href="#i-flask-conical"/></svg></span>
+          <div class="chain__body">
+            <p class="chain__name">培养</p>
+            <p class="chain__verdict">未开始</p>
+            <p class="chain__meta"><span class="chain__ms">—</span><span class="chain__basis">—</span></p>
+            <div class="chain__detail" id="chain-detail-culture" hidden>
+              <p class="chain__detail-title">来源视图</p>
+              <ul class="chain__sources"></ul>
+              <p class="chain__detail-note" hidden></p>
+            </div>
+          </div>
+          <button type="button" class="chain__toggle" aria-expanded="false"
+                  aria-controls="chain-detail-culture" aria-label="展开该步的来源视图清单">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <span class="chain__flag" aria-hidden="true"><svg class="icon"><use href="#i-circle-dashed"/></svg></span>
+        </li>
+        <li class="chain__step" data-state="idle" data-element="手术">
+          <span class="chain__icon" aria-hidden="true"><svg class="icon"><use href="#i-scissors"/></svg></span>
+          <div class="chain__body">
+            <p class="chain__name">手术</p>
+            <p class="chain__verdict">未开始</p>
+            <p class="chain__meta"><span class="chain__ms">—</span><span class="chain__basis">—</span></p>
+            <div class="chain__detail" id="chain-detail-operation" hidden>
+              <p class="chain__detail-title">来源视图</p>
+              <ul class="chain__sources"></ul>
+              <p class="chain__detail-note" hidden></p>
+            </div>
+          </div>
+          <button type="button" class="chain__toggle" aria-expanded="false"
+                  aria-controls="chain-detail-operation" aria-label="展开该步的来源视图清单">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <span class="chain__flag" aria-hidden="true"><svg class="icon"><use href="#i-circle-dashed"/></svg></span>
+        </li>
+        <li class="chain__step" data-state="idle" data-element="抗菌药物">
+          <span class="chain__icon" aria-hidden="true"><svg class="icon"><use href="#i-pill"/></svg></span>
+          <div class="chain__body">
+            <p class="chain__name">抗菌药物</p>
+            <p class="chain__verdict">未开始</p>
+            <p class="chain__meta"><span class="chain__ms">—</span><span class="chain__basis">—</span></p>
+            <div class="chain__detail" id="chain-detail-antibiotic" hidden>
+              <p class="chain__detail-title">来源视图</p>
+              <ul class="chain__sources"></ul>
+              <p class="chain__detail-note" hidden></p>
+            </div>
+          </div>
+          <button type="button" class="chain__toggle" aria-expanded="false"
+                  aria-controls="chain-detail-antibiotic" aria-label="展开该步的来源视图清单">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <span class="chain__flag" aria-hidden="true"><svg class="icon"><use href="#i-circle-dashed"/></svg></span>
+        </li>
+        <li class="chain__step" data-state="idle" data-element="体温">
+          <span class="chain__icon" aria-hidden="true"><svg class="icon"><use href="#i-thermometer"/></svg></span>
+          <div class="chain__body">
+            <p class="chain__name">体温</p>
+            <p class="chain__verdict">未开始</p>
+            <p class="chain__meta"><span class="chain__ms">—</span><span class="chain__basis">—</span></p>
+            <div class="chain__detail" id="chain-detail-temperature" hidden>
+              <p class="chain__detail-title">来源视图</p>
+              <ul class="chain__sources"></ul>
+              <p class="chain__detail-note" hidden></p>
+            </div>
+          </div>
+          <button type="button" class="chain__toggle" aria-expanded="false"
+                  aria-controls="chain-detail-temperature" aria-label="展开该步的来源视图清单">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <span class="chain__flag" aria-hidden="true"><svg class="icon"><use href="#i-circle-dashed"/></svg></span>
+        </li>
+      </ol>
+
+      <p class="chain__note" id="chain-note-idle" data-state="ready">判定链还没跑：病原学回报进入队列后，每判完一个要素这里点亮一个。</p>
+      <p class="chain__note" id="chain-note-empty" data-state="empty" hidden>队列里还没有待判定的病例。</p>
+      <p class="chain__note" id="chain-note-gap" data-state="gap" hidden>断线重连后中间有一段事件补不回来，标「状态未知」的步骤需要点回放重跑，不能按现在的样子当成已判过。</p>
+    </section>
+
+    <!-- ---------- 右栏：要素级证据卡 + 四操作（人工确认门） ---------- -->
+    <aside class="panel panel--evidence" aria-labelledby="evidence-title" id="evidence-panel">
+      <header class="panel__head">
+        <div class="panel__title-group">
+          <h2 class="panel__title" id="evidence-title">要素级证据</h2>
+        </div>
+        <span class="chip chip--muted" id="evidence-chip">未选中候选</span>
+      </header>
+
+      <!-- 写回失败告警条：已确认但写回没成功 → 顶在证据卡最上面（色 + 图标 + 文字） -->
+      <div class="evidence-alert" id="evidence-alert" role="alert" hidden>
+        <p class="evidence-alert__title">
+          <svg class="icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg>
+          <span>上报未成功 · 待重投</span>
+        </p>
+        <p class="evidence-alert__code">错误码 <code class="mono" id="evidence-alert-code">—</code></p>
+        <p class="evidence-alert__action" id="evidence-alert-action">—</p>
+        <button type="button" class="btn btn--sm" id="btn-evidence-retry">
+          <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span>重试写回</span>
+        </button>
+      </div>
+
+      <!-- 状态不一致提示：回读与事件流对不上时出现（不静默改数据） -->
+      <div class="evidence-alert evidence-alert--warn" id="evidence-mismatch" role="alert" hidden>
+        <p class="evidence-alert__title">
+          <svg class="icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg>
+          <span>状态不一致，请刷新</span>
+        </p>
+        <p class="evidence-alert__action" id="evidence-mismatch-detail">—</p>
+        <button type="button" class="btn btn--sm" id="btn-evidence-refresh">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>刷新这条候选</span>
+        </button>
+      </div>
+
+      <div class="evidence" id="evidence-body" data-panel-state="empty">
+
+        <!-- 空态：未选中候选（不摆假数据） -->
+        <div class="evidence__empty state-block is-empty">
+          <span class="state-block__icon" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+          <p class="state-block__title" id="evidence-empty-title">未选中候选</p>
+          <p class="state-block__desc" id="evidence-empty-desc">
+            选中左侧任一候选，查看缺哪个要素、缺在哪张表、跟哪条口径冲突、依据 WS/T 312—2023 哪一节。
+          </p>
+        </div>
+
+        <!-- 加载态：骨架屏 -->
+        <div class="evidence__loading" aria-hidden="true">
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--wide"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell"></span><span class="skeleton__cell"></span></div>
+        </div>
+
+        <!-- 错态：稳定错误码 + 院方可执行的动作 -->
+        <div class="evidence__error state-block is-error">
+          <span class="state-block__icon" aria-hidden="true"><svg class="icon"><use href="#i-triangle-alert"/></svg></span>
+          <p class="state-block__title">读取要素级证据失败</p>
+          <p class="state-block__code">错误码 <code class="mono" id="evidence-error-code">—</code></p>
+          <p class="state-block__desc" id="evidence-error-message">—</p>
+          <p class="state-block__desc" id="evidence-error-hint">—</p>
+          <button type="button" class="btn" id="btn-evidence-retry-read">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>重试</span>
+          </button>
+        </div>
+
+        <!-- 证据内容 -->
+        <div class="evidence__content">
+          <div class="evidence__summary">
+            <div class="evidence__summary-head">
+              <span id="evidence-verdict"></span>
+              <span id="evidence-status"></span>
+            </div>
+            <p class="evidence__case">病例键 <code class="mono" id="evidence-case-key">—</code></p>
+            <p class="evidence__basis" id="evidence-basis">—</p>
+          </div>
+
+          <p class="evidence__sub">缺口与冲突</p>
+          <ul class="evidence__list" id="evidence-gaps"></ul>
+
+          <p class="evidence__sub">五要素判定明细</p>
+          <ul class="evidence__elements" id="evidence-elements"></ul>
+
+          <p class="evidence__sub">确认留痕</p>
+          <ul class="evidence__history" id="evidence-history"></ul>
+        </div>
+      </div>
+
+      <!-- 操作表单：确认 / 驳回 / 退回补录 / 撤回（按动作显示必填项） -->
+      <form class="evidence-form" id="evidence-form" hidden>
+        <p class="evidence-form__title" id="evidence-form-title">确认候选</p>
+        <p class="evidence-form__hint" id="evidence-form-hint">—</p>
+
+        <div class="field">
+          <label class="field__label" for="evidence-operator">
+            确认人<span class="field__required">必填</span>
+          </label>
+          <input id="evidence-operator" class="input" type="text"
+                 placeholder="院感监测人员姓名或工号" autocomplete="off">
+        </div>
+
+        <div class="field" id="evidence-reason-field" hidden>
+          <label class="field__label" for="evidence-reason">
+            理由<span class="field__required" id="evidence-reason-required">必填</span>
+          </label>
+          <textarea id="evidence-reason" class="input input--textarea" rows="2"
+                    placeholder="写清理由，事后要能复核"></textarea>
+        </div>
+
+        <fieldset class="evidence-form__elements" id="evidence-elements-field" hidden>
+          <legend class="field__label">需补要素<span class="field__required">必填</span></legend>
+          <ul class="evidence-form__element-list" id="evidence-elements-list"></ul>
+          <label class="sr-only" for="evidence-elements-extra">其它需补要素</label>
+          <input id="evidence-elements-extra" class="input" type="text"
+                 placeholder="其它需补要素（顿号分隔，可留空）"
+                 title="勾选清单里没有的缺口，在这里写明（顿号分隔）">
+        </fieldset>
+
+        <p class="evidence-form__error" id="evidence-form-error" role="alert" hidden></p>
+
+        <div class="evidence-form__actions">
+          <button type="submit" class="btn btn-primary" id="btn-evidence-submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>提交</span>
+          </button>
+          <button type="button" class="btn" id="btn-evidence-cancel">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>取消</span>
+          </button>
+        </div>
+      </form>
+
+      <footer class="evidence__actions" id="evidence-actions">
+        <button type="button" class="btn btn-primary" id="btn-evidence-confirm"
+                data-action="confirm" aria-disabled="true" title="未选中候选，暂不可操作">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>确认</span>
+        </button>
+        <button type="button" class="btn" id="btn-evidence-reject"
+                data-action="reject" aria-disabled="true" title="未选中候选，暂不可操作">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>驳回</span>
+        </button>
+        <button type="button" class="btn" id="btn-evidence-return"
+                data-action="return_for_completion" aria-disabled="true" title="未选中候选，暂不可操作">
+          <svg class="icon" aria-hidden="true"><use href="#i-undo-2"/></svg><span>退回补录</span>
+        </button>
+        <button type="button" class="btn" id="btn-evidence-withdraw"
+                data-action="withdraw" aria-disabled="true" title="未选中候选，暂不可操作">
+          <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span>撤回</span>
+        </button>
+      </footer>
+
+      <p class="evidence__notice">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+        感染与否属临床判断，系统只判要素齐备性，最终由医师确认。
+      </p>
+    </aside>
+  </div>
+  </section>
+
+  <!-- ======================= 视图二：上报台账（已确认 / 已上报） ======================= -->
+  <section class="view view--ledger" data-view-panel="ledger" aria-labelledby="view-ledger-title" hidden>
+    <div class="page__head">
+      <div class="page__title-group">
+        <h1 class="page__title" id="view-ledger-title">上报台账</h1>
+        <p class="page__desc">按监测月份分区核对已确认与已上报的记录：谁确认的、什么时候确认的、拿到哪个回执号。</p>
+      </div>
+
+      <div class="page__filters">
+        <div class="field">
+          <label class="field__label" for="f-ledger-period"><svg class="icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>监测月份</label>
+          <div class="field__control">
+            <select id="f-ledger-period" class="input">
+              <option value="">全部月份</option>
+            </select>
+            <svg class="field__caret" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </div>
+        </div>
+        <button type="button" class="btn" id="btn-ledger-refresh">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>刷新</span>
+        </button>
+      </div>
+
+      <div class="readout">
+        <p class="readout__label">台账记录</p>
+        <p class="readout__value" id="ledger-total">—</p>
+        <p class="readout__basis">已确认 + 已上报 · 口径 <span id="ledger-rule-version">—</span></p>
+      </div>
+    </div>
+
+    <section class="panel panel--ledger" aria-labelledby="ledger-table-title">
+      <header class="panel__head">
+        <div class="panel__title-group">
+          <h2 class="panel__title" id="ledger-table-title">监测记录</h2>
+          <span class="panel__count" id="ledger-count">读取中…</span>
+        </div>
+        <div class="panel__toolbar">
+          <p class="panel__hint">点任意一行可展开该条的完整要素结论与确认留痕。</p>
+        </div>
+      </header>
+
+      <div class="table-region" id="ledger-region" aria-busy="false">
+        <div class="table-wrap" data-state="ready">
+          <table class="table table--ledger">
+            <caption class="sr-only">上报台账：按监测月份列出已确认与已上报的监测记录，含确认人、确认时刻与回执号</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="ledger-col-key">病例键</th>
+                <th scope="col" class="ledger-col-dept">科室</th>
+                <th scope="col" class="ledger-col-verdict">要素结论</th>
+                <th scope="col" class="ledger-col-basis">依据条款号</th>
+                <th scope="col" class="ledger-col-operator">确认人</th>
+                <th scope="col" class="ledger-col-time">确认时刻</th>
+                <th scope="col" class="ledger-col-receipt">回执号</th>
+                <th scope="col" class="ledger-col-status">状态</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body">
+              <tr class="table__row table__row--placeholder" id="ledger-placeholder">
+                <td class="table__cell" colspan="8">正在读取上报台账…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="skeleton" data-state="loading" aria-hidden="true">
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--mid"></span><span class="skeleton__cell"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--mid"></span><span class="skeleton__cell"></span></div>
+          <div class="skeleton__row"><span class="skeleton__cell skeleton__cell--wide"></span><span class="skeleton__cell"></span><span class="skeleton__cell skeleton__cell--mid"></span><span class="skeleton__cell"></span></div>
+        </div>
+
+        <div class="state-block is-empty" data-state="empty">
+          <span class="state-block__icon" aria-hidden="true"><svg class="icon"><use href="#i-folder-open"/></svg></span>
+          <p class="state-block__title">这个监测月份还没有已确认 / 已上报的记录</p>
+          <p class="state-block__desc">台账只列「已确认」与「已上报」—— 它们是漏报率与发病例次率的分子分母。候选还没人确认时，先去漏报候选里逐条核对。</p>
+          <button type="button" class="btn" id="btn-ledger-reset">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span>看全部月份</span>
+          </button>
+        </div>
+
+        <div class="state-block is-error" data-state="error">
+          <span class="state-block__icon" aria-hidden="true"><svg class="icon"><use href="#i-triangle-alert"/></svg></span>
+          <p class="state-block__title">读取上报台账失败</p>
+          <p class="state-block__code">错误码 <code class="mono" id="ledger-error-code">—</code></p>
+          <p class="state-block__desc" id="ledger-error-message">—</p>
+          <p class="state-block__desc" id="ledger-error-hint">—</p>
+          <button type="button" class="btn" id="btn-ledger-retry">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>重试</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ======================= 视图三：监测周报（复算 + 导出） ======================= -->
+  <section class="view view--report" data-view-panel="report" aria-labelledby="view-report-title" hidden>
+    <div class="page__head">
+      <div class="page__title-group">
+        <h1 class="page__title" id="view-report-title">监测周报</h1>
+        <p class="page__desc">按 WS/T 312—2023 §6.2.2 复算本期漏报率与发病(例次)率，带科室感染谱与逐例回放入口；导出件已脱敏。</p>
+      </div>
+
+      <div class="page__filters">
+        <div class="field">
+          <label class="field__label" for="f-report-period"><svg class="icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>监测月份</label>
+          <div class="field__control">
+            <select id="f-report-period" class="input">
+              <option value="">本期</option>
+            </select>
+            <svg class="field__caret" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </div>
+        </div>
+        <button type="button" class="btn" id="btn-report-refresh">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>刷新</span>
+        </button>
+        <button type="button" class="btn" id="btn-report-export-csv">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>导出 CSV</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-report-export-html">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>导出 HTML</span>
+        </button>
+      </div>
+
+      <div class="readout">
+        <p class="readout__label">口径版本</p>
+        <p class="readout__value" id="report-rule-version">—</p>
+        <p class="readout__basis" id="report-basis">WS/T 312—2023 §5.6 · §6.2.2</p>
+      </div>
+    </div>
+
+    <div class="table-region" id="report-region" aria-busy="false">
+
+      <!-- 指标卡：漏报率 / 发病(例次)率 / 已确认例次数 / 已上报例次数 -->
+      <div class="metric-row" id="report-metrics">
+        <div class="metric" data-metric="underreport_rate">
+          <p class="metric__label">漏报率</p>
+          <p class="metric__value" id="metric-underreport-rate">—</p>
+          <p class="metric__basis" id="metric-underreport-basis">WS/T 312—2023 §6.2.2</p>
+        </div>
+        <div class="metric" data-metric="incidence_rate">
+          <p class="metric__label">发病(例次)率</p>
+          <p class="metric__value" id="metric-incidence-rate">—</p>
+          <p class="metric__basis" id="metric-incidence-basis">WS/T 312—2023 附录 A.4.1</p>
+        </div>
+        <div class="metric" data-metric="confirmed_episode_count">
+          <p class="metric__label">已确认例次数</p>
+          <p class="metric__value" id="metric-confirmed-episodes">—</p>
+          <p class="metric__basis">漏报率分子分母只取已确认记录</p>
+        </div>
+        <div class="metric" data-metric="reported_episode_count">
+          <p class="metric__label">已上报例次数</p>
+          <p class="metric__value" id="metric-reported-episodes">—</p>
+          <p class="metric__basis">已拿到回执号才算已上报</p>
+        </div>
+      </div>
+
+      <section class="panel panel--report" aria-labelledby="report-spectrum-title">
+        <header class="panel__head">
+          <div class="panel__title-group">
+            <h2 class="panel__title" id="report-spectrum-title">科室感染谱</h2>
+            <span class="panel__count" id="report-spectrum-count">—</span>
+          </div>
+        </header>
+        <div class="table-wrap" data-state="ready">
+          <table class="table table--report">
+            <caption class="sr-only">本期科室感染谱：按科室统计已确认例次数与病原体分布</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="spectrum-col-dept">科室</th>
+                <th scope="col" class="spectrum-col-code">编码</th>
+                <th scope="col" class="spectrum-col-cases">已确认病例数</th>
+                <th scope="col" class="spectrum-col-episodes">已确认例次数</th>
+                <th scope="col" class="spectrum-col-reported">已上报病例数</th>
+                <th scope="col" class="spectrum-col-pathogen">病原体分布</th>
+              </tr>
+            </thead>
+            <tbody id="report-spectrum-body">
+              <tr class="table__row table__row--placeholder">
+                <td class="table__cell" colspan="6">正在复算本期指标…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel panel--report" aria-labelledby="report-cases-title">
+        <header class="panel__head">
+          <div class="panel__title-group">
+            <h2 class="panel__title" id="report-cases-title">逐例回放入口</h2>
+            <span class="panel__count" id="report-cases-count">—</span>
+          </div>
+          <div class="panel__toolbar">
+            <p class="panel__hint">每条给出可复制的回放命令：看清它当时怎么判的、依据哪一条款。</p>
+          </div>
+        </header>
+        <div class="table-wrap" data-state="ready">
+          <table class="table table--report">
+            <caption class="sr-only">本期逐例清单：病例键、科室、状态、例次数、病原体与回放入口</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="report-col-key">病例键</th>
+                <th scope="col" class="report-col-dept">科室</th>
+                <th scope="col" class="report-col-status">状态</th>
+                <th scope="col" class="report-col-episodes">例次数</th>
+                <th scope="col" class="report-col-pathogen">病原体</th>
+                <th scope="col" class="report-col-replay">回放入口</th>
+              </tr>
+            </thead>
+            <tbody id="report-cases-body">
+              <tr class="table__row table__row--placeholder">
+                <td class="table__cell" colspan="6">正在复算本期指标…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="state-block is-empty" data-state="empty">
+        <span class="state-block__icon" aria-hidden="true"><svg class="icon"><use href="#i-book-open"/></svg></span>
+        <p class="state-block__title">本期没有已确认病例</p>
+        <p class="state-block__desc">周报照出，但漏报率与发病(例次)率写「不适用」—— 0% 与「本期没有已确认病例」是两件不同的事，不写成 0.00%。</p>
+      </div>
+
+      <div class="state-block is-error" data-state="error">
+        <span class="state-block__icon" aria-hidden="true"><svg class="icon"><use href="#i-triangle-alert"/></svg></span>
+        <p class="state-block__title">本周报不出稿</p>
+        <p class="state-block__code">错误码 <code class="mono" id="report-error-code">—</code></p>
+        <p class="state-block__desc" id="report-error-message">—</p>
+        <p class="state-block__desc" id="report-error-hint">—</p>
+        <button type="button" class="btn" id="btn-report-retry">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>重试</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= 轻提示：操作结果（写回成功 / 失败） ======================= -->
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>

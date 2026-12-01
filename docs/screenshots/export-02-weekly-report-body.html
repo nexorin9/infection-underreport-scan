@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>医院感染监测周报 2026-01</title>
+<!-- 证据片段：已整段略去内联 <style> 设计令牌块（色值与 tokens.css 同源），正文逐字取自真实导出件 out/weekly-report-export.html -->
+
+</head>
+<body>
+<h1>医院感染监测周报（2026-01）</h1>
+<p class="note">监测区间 2026-01-01 ~ 2026-01-31｜口径版本 v2｜分区窗口 2026-01 ~ 2026-12（12 个月）｜必备字段依据 WS/T 312—2023 §5.6</p>
+<h2>一、监测质量指标</h2>
+<table><tr><th>指标</th><th class="num">数值</th><th>依据</th><th>统计区间</th><th>说明</th></tr>
+<tr><td>漏报率</td><td class="num">0.00%</td><td class="basis">WS/T 312—2023 §6.2.2</td><td>2026-01</td><td>（已确认感染病例数 4 − 已报告数 4） / 已确认感染病例总数 4 × 100；未确认候选 1 条不进分母</td></tr>
+<tr><td>医院感染发病(例次)率</td><td class="num">不适用（同期住院患者总数未取到，发病(例次)率不适用）</td><td class="basis">WS/T 312—2023 附录 A.4.1</td><td>2026-01</td><td>同期住院患者总数未取到，发病(例次)率不适用</td></tr>
+</table>
+<h2>二、病例计数</h2>
+<table><tr><th>项目</th><th class="num">数值</th></tr>
+<tr><td>已确认感染病例数</td><td class="num">4</td></tr>
+<tr><td>已确认例次数</td><td class="num">4</td></tr>
+<tr><td>已上报病例数</td><td class="num">4</td></tr>
+<tr><td>已上报例次数</td><td class="num">4</td></tr>
+<tr><td>未确认候选数（不进分母）</td><td class="num">1</td></tr>
+</table>
+<h2>三、科室感染谱</h2>
+<table><tr><th>科室</th><th>编码</th><th class="num">已确认病例数</th><th class="num">已确认例次数</th><th class="num">已上报病例数</th><th>病原体分布</th></tr>
+<tr><td>呼吸内科</td><td>0301</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td>流感病毒 1、铜绿假单胞菌 1</td></tr>
+<tr><td>神经内科</td><td>0402</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>鲍氏不动杆菌 1</td></tr>
+<tr><td>急诊医学科</td><td>1001</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>鲍氏不动杆菌 1</td></tr>
+</table>
+<h2>四、逐例回放入口</h2>
+<table><tr><th>病例键</th><th>科室</th><th>状态</th><th class="num">例次数</th><th>病原体</th><th>回放入口</th></tr>
+<tr><td>146075970801fa32#1</td><td>呼吸内科</td><td>reported</td><td class="num">1</td><td>铜绿假单胞菌</td><td><code>python -m infection_scan.cli replay --case-key 146075970801fa32#1</code></td></tr>
+<tr><td>45628e8e5d5770b1#1</td><td>呼吸内科</td><td>reported</td><td class="num">1</td><td>流感病毒</td><td><code>python -m infection_scan.cli replay --case-key 45628e8e5d5770b1#1</code></td></tr>
+<tr><td>5d4bb5e2cfc5a5aa#2</td><td>神经内科</td><td>reported</td><td class="num">1</td><td>鲍氏不动杆菌</td><td><code>python -m infection_scan.cli replay --case-key 5d4bb5e2cfc5a5aa#2</code></td></tr>
+<tr><td>782a62baf8b1e06c#3</td><td>急诊医学科</td><td>reported</td><td class="num">1</td><td>鲍氏不动杆菌</td><td><code>python -m infection_scan.cli replay --case-key 782a62baf8b1e06c#3</code></td></tr>
+</table>
+<h2>五、12 个月分区览览</h2>
+<table><tr><th>监测月份</th><th class="num">记录数</th><th class="num">已确认病例数</th><th class="num">已确认例次数</th><th>漏报率</th><th>发病(例次)率</th><th>口径版本</th><th>说明</th></tr>
+<tr><td>2026-01</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td>0.00%</td><td>不适用（住院视图未覆盖该月）</td><td>v2</td><td>—</td></tr>
+<tr><td>2026-02</td><td class="num">13</td><td class="num">8</td><td class="num">8</td><td>62.50%</td><td>不适用（住院视图未覆盖该月）</td><td>v2</td><td>—</td></tr>
+<tr><td>2026-03</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-04</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-05</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-06</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-07</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-08</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-09</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-11</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+<tr><td>2026-12</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>未复算</td><td>不适用（住院视图未覆盖该月）</td><td>—</td><td>本月台账无记录</td></tr>
+</table>
+<p class="note">出稿耗时 0.5ms</p>
+</body>
+</html>

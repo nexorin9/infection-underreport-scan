@@ -1,0 +1,263 @@
+{
+  "schema_version": "v1",
+  "dataset": "tests/gold/cases.jsonl",
+  "record_format": "jsonl",
+  "description": "金标准夹具行 schema（机读真源）。散文口径见 tests/gold/README.md，仲裁规程见 tests/gold/annotations.md。本文件只描述「一行长什么样」，不含任何判定语义。",
+  "fields": [
+    {
+      "name": "case_id",
+      "type": "string",
+      "required": true,
+      "pattern": "^GOLD-[0-9]{4}$",
+      "description": "金标准用例编号，全库唯一，形如 GOLD-0001。编号一经分配不得复用。"
+    },
+    {
+      "name": "element",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "诊断",
+        "培养",
+        "手术",
+        "抗菌药物",
+        "体温"
+      ],
+      "description": "被标注的监测要素（五要素之一）。一行只标注一个要素的结论。"
+    },
+    {
+      "name": "input",
+      "type": "object",
+      "required": true,
+      "description": "病例事实。只放事实与数据质量噪声，禁止携带任何判定标签；字段与内部结构 CaseRecord 对齐（case_key 由住院号+住院次数在评测时派生，不落在这里）。"
+    },
+    {
+      "name": "expected_verdict",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "complete",
+        "missing",
+        "conflict",
+        "undetermined"
+      ],
+      "description": "人工标注的期望结论四值之一。语义见标注指南「四值判定口径」。"
+    },
+    {
+      "name": "expected_basis",
+      "type": "string",
+      "required": true,
+      "pattern": "^WS/T 312—2023 (附录 A\\.[0-9]+(\\.[0-9]+)?|§[0-9]+(\\.[0-9]+)*)(@v[0-9]+(\\.[0-9]+)?)?$",
+      "description": "期望依据条款号，须精确到 WS/T 312—2023 的节/附录条目，可带 @口径版本 后缀。禁止写「按标准」这类空引用。"
+    },
+    {
+      "name": "is_negative",
+      "type": "boolean",
+      "required": true,
+      "description": "是否负样本（应判不出 / 应拒绝 / 应判错 / 字段缺失 / 来源冲突 / 边界情形）。负样本占比门槛见 thresholds。"
+    },
+    {
+      "name": "negative_category",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "",
+        "NEG-UNDECIDABLE",
+        "NEG-REJECT",
+        "NEG-MISJUDGE",
+        "NEG-FIELD-MISSING",
+        "NEG-SOURCE-CONFLICT",
+        "NEG-CROSS-DEPT",
+        "NEG-MULTI-CULTURE",
+        "NEG-READMIT",
+        "NEG-IDEMPOTENT-DUP",
+        "NEG-SUS-EMPTY",
+        "NEG-TEMP-SAMPLING",
+        "NEG-ENUM-OUT-OF-DOMAIN",
+        "NEG-TIME-ORDER",
+        "NEG-RULE-VERSION-STALE"
+      ],
+      "description": "负样本分类机器码。非负样本必须填空串；负样本必须填分类码（分类含义见 negative_category 字典与标注指南）。"
+    },
+    {
+      "name": "expected_missing_elements",
+      "type": "array[string]",
+      "required": true,
+      "description": "期望缺失的要素名清单（如「送检日期」「药物敏感试验结果」）。expected_verdict=missing 时必须非空；=complete 时必须为空数组。"
+    },
+    {
+      "name": "expected_conflict_detail",
+      "type": "array[string]",
+      "required": false,
+      "description": "期望的冲突差集内容（多来源取值不一致时逐条列出）。expected_verdict=conflict 时必须非空。"
+    },
+    {
+      "name": "annotator_a",
+      "type": "string",
+      "required": true,
+      "pattern": "^(院感监测员|院感组长)-[A-Z]$",
+      "description": "第一名独立标注人（院感科专职监测人员）。不得为空，不得与 annotator_b 相同。"
+    },
+    {
+      "name": "annotator_b",
+      "type": "string",
+      "required": true,
+      "pattern": "^(院感监测员|院感组长)-[A-Z]$",
+      "description": "第二名独立标注人（院感科专职监测人员）。不得为空，不得与 annotator_a 相同。"
+    },
+    {
+      "name": "arbiter",
+      "type": "string",
+      "required": true,
+      "pattern": "^(|院感(监测员|组长)-[A-Z])$",
+      "description": "第三人仲裁人。disputed=true 时必须填，且不得是 annotator_a / annotator_b；无分歧时填空串。"
+    },
+    {
+      "name": "disputed",
+      "type": "boolean",
+      "required": true,
+      "description": "两名标注人是否给出不同结论（结论不同 / 缺失要素清单不同 / 依据条款号不同，均算分歧）。分歧条目必须在 annotations.md 登记仲裁过程。"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": true,
+      "pattern": "^(corpus|file|view)://\\S+$",
+      "description": "标注输入的来源定位。语料生成器产出用 corpus://…；检验科投递文件用 file://文件名#行号；院内只读视图导出用 view://视图名#主键。"
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "required": false,
+      "description": "标注人备注：分歧理由、口径疑问、待院方确认点。不得写入患者可识别明细。"
+    }
+  ],
+  "input_rules": {
+    "allowed_keys": [
+      "inpatient_no",
+      "inpatient_times",
+      "dept_code",
+      "dept_name",
+      "specimen_no",
+      "specimen_type",
+      "pathogen_name",
+      "susceptibility",
+      "culture_send_date",
+      "culture_report_time",
+      "diagnosis",
+      "operation",
+      "antibiotic_order",
+      "temperature",
+      "risk_factors",
+      "infection_relation"
+    ],
+    "nested_allowed_keys": {
+      "diagnosis": [
+        "name",
+        "code",
+        "time",
+        "category"
+      ],
+      "operation": [
+        "name",
+        "code",
+        "time",
+        "incision_type",
+        "dept"
+      ],
+      "antibiotic_order": [
+        "name",
+        "start",
+        "stop",
+        "status",
+        "dept"
+      ],
+      "temperature": [
+        "time",
+        "value",
+        "dept"
+      ],
+      "susceptibility": [
+        "drug",
+        "result"
+      ]
+    },
+    "nested_patterns": {
+      "dept": "^[0-9]{4}$"
+    },
+    "nested_rules": {
+      "dept": "事实条目可带归属科室代码（视图按科室分片时的记录科室）。与 input.dept_code（本次监测归属科室）不一致 → 该要素不可判（undetermined），不得判 missing，也不得跨科室借用他科室记录（附录 A.3.5 多来源比对）。id 19 第二批新增。"
+    },
+    "forbidden_keys": [
+      "姓名",
+      "患者姓名",
+      "床号",
+      "身份证",
+      "身份证号",
+      "门诊号",
+      "就诊卡号",
+      "手机号"
+    ],
+    "forbidden_label_keys": [
+      "verdict",
+      "expected_verdict",
+      "basis_ref",
+      "expected_basis",
+      "expected_missing_elements",
+      "expected_conflict_detail",
+      "is_negative",
+      "negative_category"
+    ],
+    "placeholder_fields": {
+      "inpatient_no": "^<[A-Z0-9_]+>$"
+    }
+  },
+  "thresholds": {
+    "min_cases": 90,
+    "min_negative_ratio": 0.7,
+    "target_cases": 90,
+    "target_negative_ratio": 0.7,
+    "activation_note": "id 19 第二批夹具落库后共 93 例 / 负样本 66 例 = 70.97%，门槛从 60 例 / 60% 收紧到 90 例 / 70%；后续扩充只许再紧不许放宽。"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "name": "两名标注人独立",
+      "description": "annotator_a ≠ annotator_b。两人独立标注前不得看到对方结论。"
+    },
+    {
+      "id": "R2",
+      "name": "分歧必仲裁",
+      "description": "disputed=true → arbiter 非空且不等于两名标注人；仲裁过程登记到 annotations.md。"
+    },
+    {
+      "id": "R3",
+      "name": "负样本必须分类",
+      "description": "is_negative=true → negative_category ∈ 枚举；is_negative=false → negative_category 为空串。"
+    },
+    {
+      "id": "R4",
+      "name": "结论与清单自洽",
+      "description": "complete 不得带缺失要素清单；missing 必须列出缺失要素；conflict 必须列出差集内容。"
+    },
+    {
+      "id": "R5",
+      "name": "输入不得含可识别明细",
+      "description": "input 不得出现姓名 / 床号 / 身份证 / 门诊号等字段；住院号必须为不可逆占位串（如 <INPATIENT_NO_A>）。"
+    },
+    {
+      "id": "R6",
+      "name": "输入不得携带标签",
+      "description": "input 不得出现 verdict / basis_ref / expected_* 等判定字段——标签只由人给出，杜绝自证循环。"
+    },
+    {
+      "id": "R7",
+      "name": "编号唯一",
+      "description": "case_id 在 cases.jsonl 内唯一；重复即判不合格。"
+    },
+    {
+      "id": "R8",
+      "name": "嵌套字段白名单 + 归属科室口径",
+      "description": "事实列表（diagnosis / operation / antibiotic_order / temperature / susceptibility）的条目键必须在 input_rules.nested_allowed_keys 内；条目上的 dept 是该条记录的归属科室代码（4 位），与 input.dept_code 不一致时该要素不可判（undetermined）——要素分散跨科室的负样本据此标注。"
+    }
+  ]
+}

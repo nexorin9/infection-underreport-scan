@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infection-underreport-scan"
+version = "0.1.0"
+description = "医院感染监测漏报筛查系统"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "openpyxl>=3.1,<4",
+    "fastapi>=0.110,<1",
+    "uvicorn>=0.27,<1",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+infection-scan = "infection_scan.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+# 迁移脚本要跟着包一起装：漏装了 = 服务启动直接报「迁移脚本目录不存在」
+# PII 黑名单同理：漏装了 = 装好的环境里产出件审计跑不起来
+# 周报样式表也是：漏装了 = 导出周报 HTML 报 REPORT_STYLESHEET_MISSING
+[tool.setuptools.package-data]
+infection_scan = [
+    "migrations/*.sql",
+    "outbound/*.json",
+    "audit_denylist.json",
+    "report_tokens.css",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

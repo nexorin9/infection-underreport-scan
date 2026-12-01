@@ -1,0 +1,1674 @@
+{
+  "rule_version": "v2",
+  "dataset": "tests/gold/cases.jsonl",
+  "baseline": {
+    "implementation": "tests/baseline/naive_field_rules.py",
+    "verdict_values": [
+      "complete",
+      "missing",
+      "conflict"
+    ],
+    "can_abstain": false
+  },
+  "engine": {
+    "total": 93,
+    "correct": 92,
+    "precision": 0.989247311827957,
+    "recall": 0.989247311827957,
+    "abstention_rate": 0.43010752688172044,
+    "decisive_total": 53,
+    "decisive_precision": 0.9811320754716981,
+    "expected_decisive_total": 53,
+    "decisive_recall": 0.9811320754716981,
+    "false_complete_count": 1,
+    "actual_distribution": {
+      "complete": 39,
+      "missing": 4,
+      "conflict": 10,
+      "undetermined": 40
+    },
+    "per_value": {
+      "complete": {
+        "support": 38,
+        "hit": 38,
+        "recall": 1.0
+      },
+      "missing": {
+        "support": 4,
+        "hit": 4,
+        "recall": 1.0
+      },
+      "conflict": {
+        "support": 11,
+        "hit": 10,
+        "recall": 0.9090909090909091
+      },
+      "undetermined": {
+        "support": 40,
+        "hit": 40,
+        "recall": 1.0
+      }
+    }
+  },
+  "baseline_metrics": {
+    "total": 93,
+    "correct": 49,
+    "precision": 0.5268817204301075,
+    "recall": 0.5268817204301075,
+    "abstention_rate": 0.0,
+    "decisive_total": 93,
+    "decisive_precision": 0.5268817204301075,
+    "expected_decisive_total": 53,
+    "decisive_recall": 0.9245283018867925,
+    "false_complete_count": 44,
+    "actual_distribution": {
+      "complete": 82,
+      "missing": 4,
+      "conflict": 7,
+      "undetermined": 0
+    },
+    "per_value": {
+      "complete": {
+        "support": 38,
+        "hit": 38,
+        "recall": 1.0
+      },
+      "missing": {
+        "support": 4,
+        "hit": 4,
+        "recall": 1.0
+      },
+      "conflict": {
+        "support": 11,
+        "hit": 7,
+        "recall": 0.6363636363636364
+      },
+      "undetermined": {
+        "support": 40,
+        "hit": 0,
+        "recall": 0.0
+      }
+    }
+  },
+  "agreement": {
+    "total": 93,
+    "four_value_agreement_rate": 0.5376344086021505,
+    "decisive_pairs": 53,
+    "decisive_agreement_rate": 0.9433962264150944,
+    "matrix": {
+      "complete": {
+        "complete": 39
+      },
+      "conflict": {
+        "conflict": 7,
+        "complete": 3
+      },
+      "missing": {
+        "missing": 4
+      },
+      "undetermined": {
+        "complete": 40
+      }
+    }
+  },
+  "conflict_subset": {
+    "all_conflict": {
+      "size": 11,
+      "engine": {
+        "total": 11,
+        "correct": 10,
+        "precision": 0.9090909090909091,
+        "recall": 0.9090909090909091,
+        "abstention_rate": 0.0,
+        "decisive_total": 11,
+        "decisive_precision": 0.9090909090909091,
+        "expected_decisive_total": 11,
+        "decisive_recall": 0.9090909090909091,
+        "false_complete_count": 1,
+        "actual_distribution": {
+          "complete": 1,
+          "missing": 0,
+          "conflict": 10,
+          "undetermined": 0
+        },
+        "per_value": {
+          "complete": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "missing": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "conflict": {
+            "support": 11,
+            "hit": 10,
+            "recall": 0.9090909090909091
+          },
+          "undetermined": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          }
+        }
+      },
+      "baseline": {
+        "total": 11,
+        "correct": 7,
+        "precision": 0.6363636363636364,
+        "recall": 0.6363636363636364,
+        "abstention_rate": 0.0,
+        "decisive_total": 11,
+        "decisive_precision": 0.6363636363636364,
+        "expected_decisive_total": 11,
+        "decisive_recall": 0.6363636363636364,
+        "false_complete_count": 4,
+        "actual_distribution": {
+          "complete": 4,
+          "missing": 0,
+          "conflict": 7,
+          "undetermined": 0
+        },
+        "per_value": {
+          "complete": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "missing": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "conflict": {
+            "support": 11,
+            "hit": 7,
+            "recall": 0.6363636363636364
+          },
+          "undetermined": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          }
+        }
+      }
+    },
+    "multi_source_conflict": {
+      "size": 3,
+      "engine": {
+        "total": 3,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "abstention_rate": 0.0,
+        "decisive_total": 3,
+        "decisive_precision": 1.0,
+        "expected_decisive_total": 3,
+        "decisive_recall": 1.0,
+        "false_complete_count": 0,
+        "actual_distribution": {
+          "complete": 0,
+          "missing": 0,
+          "conflict": 3,
+          "undetermined": 0
+        },
+        "per_value": {
+          "complete": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "missing": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "conflict": {
+            "support": 3,
+            "hit": 3,
+            "recall": 1.0
+          },
+          "undetermined": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          }
+        }
+      },
+      "baseline": {
+        "total": 3,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "abstention_rate": 0.0,
+        "decisive_total": 3,
+        "decisive_precision": 0.0,
+        "expected_decisive_total": 3,
+        "decisive_recall": 0.0,
+        "false_complete_count": 3,
+        "actual_distribution": {
+          "complete": 3,
+          "missing": 0,
+          "conflict": 0,
+          "undetermined": 0
+        },
+        "per_value": {
+          "complete": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "missing": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "conflict": {
+            "support": 3,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "undetermined": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          }
+        }
+      }
+    }
+  },
+  "undecidable_subset": {
+    "subset": {
+      "size": 40,
+      "engine": {
+        "total": 40,
+        "correct": 40,
+        "precision": 1.0,
+        "recall": 1.0,
+        "abstention_rate": 1.0,
+        "decisive_total": 0,
+        "decisive_precision": 0.0,
+        "expected_decisive_total": 0,
+        "decisive_recall": 0.0,
+        "false_complete_count": 0,
+        "actual_distribution": {
+          "complete": 0,
+          "missing": 0,
+          "conflict": 0,
+          "undetermined": 40
+        },
+        "per_value": {
+          "complete": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "missing": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "conflict": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "undetermined": {
+            "support": 40,
+            "hit": 40,
+            "recall": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "total": 40,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "abstention_rate": 0.0,
+        "decisive_total": 40,
+        "decisive_precision": 0.0,
+        "expected_decisive_total": 0,
+        "decisive_recall": 0.0,
+        "false_complete_count": 40,
+        "actual_distribution": {
+          "complete": 40,
+          "missing": 0,
+          "conflict": 0,
+          "undetermined": 0
+        },
+        "per_value": {
+          "complete": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "missing": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "conflict": {
+            "support": 0,
+            "hit": 0,
+            "recall": 0.0
+          },
+          "undetermined": {
+            "support": 40,
+            "hit": 0,
+            "recall": 0.0
+          }
+        }
+      }
+    },
+    "engine": {
+      "total": 40,
+      "correct": 40,
+      "precision": 1.0,
+      "recall": 1.0,
+      "abstention_rate": 1.0,
+      "decisive_total": 0,
+      "decisive_precision": 0.0,
+      "expected_decisive_total": 0,
+      "decisive_recall": 0.0,
+      "false_complete_count": 0,
+      "actual_distribution": {
+        "complete": 0,
+        "missing": 0,
+        "conflict": 0,
+        "undetermined": 40
+      },
+      "per_value": {
+        "complete": {
+          "support": 0,
+          "hit": 0,
+          "recall": 0.0
+        },
+        "missing": {
+          "support": 0,
+          "hit": 0,
+          "recall": 0.0
+        },
+        "conflict": {
+          "support": 0,
+          "hit": 0,
+          "recall": 0.0
+        },
+        "undetermined": {
+          "support": 40,
+          "hit": 40,
+          "recall": 1.0
+        }
+      }
+    },
+    "baseline": {
+      "total": 40,
+      "correct": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "abstention_rate": 0.0,
+      "decisive_total": 40,
+      "decisive_precision": 0.0,
+      "expected_decisive_total": 0,
+      "decisive_recall": 0.0,
+      "false_complete_count": 40,
+      "actual_distribution": {
+        "complete": 40,
+        "missing": 0,
+        "conflict": 0,
+        "undetermined": 0
+      },
+      "per_value": {
+        "complete": {
+          "support": 0,
+          "hit": 0,
+          "recall": 0.0
+        },
+        "missing": {
+          "support": 0,
+          "hit": 0,
+          "recall": 0.0
+        },
+        "conflict": {
+          "support": 0,
+          "hit": 0,
+          "recall": 0.0
+        },
+        "undetermined": {
+          "support": 40,
+          "hit": 0,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "conflict_recall": {
+    "engine": {
+      "support": 11,
+      "hit": 10,
+      "recall": 0.9090909090909091,
+      "missed": [
+        {
+          "case_id": "GOLD-0023",
+          "element": "培养",
+          "actual_verdict": "complete",
+          "negative_category": "NEG-TIME-ORDER"
+        }
+      ]
+    },
+    "baseline": {
+      "support": 11,
+      "hit": 7,
+      "recall": 0.6363636363636364,
+      "missed": [
+        {
+          "case_id": "GOLD-0023",
+          "element": "培养",
+          "actual_verdict": "complete",
+          "negative_category": "NEG-TIME-ORDER"
+        },
+        {
+          "case_id": "GOLD-0088",
+          "element": "培养",
+          "actual_verdict": "complete",
+          "negative_category": "NEG-SOURCE-CONFLICT"
+        },
+        {
+          "case_id": "GOLD-0089",
+          "element": "培养",
+          "actual_verdict": "complete",
+          "negative_category": "NEG-SOURCE-CONFLICT"
+        },
+        {
+          "case_id": "GOLD-0090",
+          "element": "体温",
+          "actual_verdict": "complete",
+          "negative_category": "NEG-SOURCE-CONFLICT"
+        }
+      ]
+    }
+  },
+  "timing": {
+    "repeat": 3,
+    "engine": {
+      "count": 93,
+      "mean_ms": 0.021879850406079523,
+      "median_ms": 0.02104195300489664,
+      "p95_ms": 0.03254192415624857,
+      "max_ms": 0.03683299291878939
+    },
+    "baseline": {
+      "count": 93,
+      "mean_ms": 0.0010134917633828297,
+      "median_ms": 0.00100000761449337,
+      "p95_ms": 0.001750071533024311,
+      "max_ms": 0.0020420411601662636
+    }
+  },
+  "gates": {
+    "checks": [
+      {
+        "name": "引擎 precision ≥ 0.90",
+        "passed": true,
+        "detail": "实测 0.9892"
+      },
+      {
+        "name": "引擎 recall ≥ 0.85",
+        "passed": true,
+        "detail": "实测 0.9892"
+      },
+      {
+        "name": "引擎拒判率 ≥ 0.10",
+        "passed": true,
+        "detail": "实测 0.4301"
+      },
+      {
+        "name": "冲突专项（多来源取值不一致）：引擎冲突召回严格高于基线",
+        "passed": true,
+        "detail": "引擎冲突召回 0.9091（10/11）vs 基线 0.6364（7/11）；多来源子集判对 引擎 3/3 vs 基线 0/3"
+      },
+      {
+        "name": "拒判专项（应判不出）：引擎拒判率严格高于基线",
+        "passed": true,
+        "detail": "引擎 1.0000 vs 基线 0.0000"
+      },
+      {
+        "name": "拒判专项（应判不出）：引擎误判率 ≤ 0.20",
+        "passed": true,
+        "detail": "引擎误判 0/40 = 0.0000；基线误判 40/40 = 1.0000（基线不会拒判，这是对照证据而非达标项）"
+      },
+      {
+        "name": "核心能力可测：冲突子集与应判不出子集上引擎均严格优于基线",
+        "passed": true,
+        "detail": "若此条不通过，说明本轮核心能力在朴素做法面前没有价值，须回去改引擎后再过（不得靠放宽阈值过）"
+      }
+    ],
+    "passed": true,
+    "thresholds": {
+      "precision": 0.9,
+      "recall": 0.85,
+      "abstention_rate": 0.1,
+      "undecidable_false_decisive_rate": 0.2
+    }
+  },
+  "cases": [
+    {
+      "case_id": "GOLD-0001",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0002",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0003",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0004",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0005",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0006",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0007",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SUS-EMPTY",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0008",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SUS-EMPTY",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0009",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SUS-EMPTY",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0010",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SUS-EMPTY",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0011",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SUS-EMPTY",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0012",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SUS-EMPTY",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0013",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SUS-EMPTY",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0014",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SUS-EMPTY",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0015",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "医院感染风险因素取到但为空：该视图不区分「无风险因素」与「未记录」，要素不可判读（不按「无风险因素」采信）",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0016",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "医院感染风险因素取到但为空：该视图不区分「无风险因素」与「未记录」，要素不可判读（不按「无风险因素」采信）",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0017",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "医院感染风险因素取到但为空：该视图不区分「无风险因素」与「未记录」，要素不可判读（不按「无风险因素」采信）",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0018",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0019",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0020",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0021",
+      "element": "培养",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-TIME-ORDER",
+      "engine_detail": "送检日期晚于回报时间：时间序矛盾，需人工核对是送检日期录错、还是回报时间录错。",
+      "naive_detail": "送检日期晚于回报时间",
+      "baseline_verdict": "conflict"
+    },
+    {
+      "case_id": "GOLD-0022",
+      "element": "培养",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-TIME-ORDER",
+      "engine_detail": "送检日期晚于回报时间：时间序矛盾，需人工核对是送检日期录错、还是回报时间录错。",
+      "naive_detail": "送检日期晚于回报时间",
+      "baseline_verdict": "conflict"
+    },
+    {
+      "case_id": "GOLD-0023",
+      "element": "培养",
+      "expected_verdict": "conflict",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-TIME-ORDER",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0024",
+      "element": "培养",
+      "expected_verdict": "missing",
+      "actual_verdict": "missing",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-FIELD-MISSING",
+      "engine_detail": "缺少必需要素：送检日期",
+      "naive_detail": "缺少必需要素：送检日期",
+      "baseline_verdict": "missing"
+    },
+    {
+      "case_id": "GOLD-0025",
+      "element": "培养",
+      "expected_verdict": "missing",
+      "actual_verdict": "missing",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-FIELD-MISSING",
+      "engine_detail": "缺少必需要素：送检日期",
+      "naive_detail": "缺少必需要素：送检日期",
+      "baseline_verdict": "missing"
+    },
+    {
+      "case_id": "GOLD-0026",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.1",
+      "actual_basis": "WS/T 312—2023 附录 A.1@v2",
+      "negative_category": "NEG-REJECT",
+      "engine_detail": "住院次数非法（原始取值 0），无法派生 (住院号, 住院次数) 主键；挂起待人工处理，不猜、不合并。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0027",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.1",
+      "actual_basis": "WS/T 312—2023 附录 A.1@v2",
+      "negative_category": "NEG-REJECT",
+      "engine_detail": "住院次数缺失，无法派生 (住院号, 住院次数) 主键；挂起待人工处理，不猜、不合并。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0028",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.1",
+      "actual_basis": "WS/T 312—2023 附录 A.1@v2",
+      "negative_category": "NEG-REJECT",
+      "engine_detail": "住院次数非法（原始取值 2），无法派生 (住院号, 住院次数) 主键；挂起待人工处理，不猜、不合并。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0029",
+      "element": "诊断",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "疾病诊断要素齐备（附录 A.2.1）：疾病诊断存在，本院视图未登记感染诊断类别，交集核对不适用；感染与原发疾病的关系取值合法。",
+      "naive_detail": "疾病诊断已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0030",
+      "element": "诊断",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "疾病诊断要素齐备（附录 A.2.1）：疾病诊断存在，本院视图未登记感染诊断类别，交集核对不适用；感染与原发疾病的关系取值合法。",
+      "naive_detail": "疾病诊断已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0031",
+      "element": "诊断",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "疾病诊断要素齐备（附录 A.2.1）：疾病诊断存在，本院视图未登记感染诊断类别，交集核对不适用；感染与原发疾病的关系取值合法。",
+      "naive_detail": "疾病诊断已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0032",
+      "element": "诊断",
+      "expected_verdict": "missing",
+      "actual_verdict": "missing",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-FIELD-MISSING",
+      "engine_detail": "疾病诊断列表为空：附录 A.2.1 必需要素缺失",
+      "naive_detail": "没有疾病诊断记录",
+      "baseline_verdict": "missing"
+    },
+    {
+      "case_id": "GOLD-0033",
+      "element": "诊断",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-ENUM-OUT-OF-DOMAIN",
+      "engine_detail": "感染与原发疾病的关系取值不在附录 A.2.2 的 4 值域内。",
+      "naive_detail": "感染与原发疾病的关系取值不在 4 值域内：无感染症状",
+      "baseline_verdict": "conflict"
+    },
+    {
+      "case_id": "GOLD-0034",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0035",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0036",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0037",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0038",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0039",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0040",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0041",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0042",
+      "element": "手术",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "",
+      "engine_detail": "手术要素齐备：切口类型在附录 A.2.1 的 4 值域内",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0043",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "手术视图返回空集合：手术要素仅在本次住院有手术时才适用，而院内口径规则表尚未声明「空集合 = 该次住院无手术」，分不清「没做手术」与「没取到手术记录」，不判缺失也不判齐备。",
+      "naive_detail": "本次住院没有手术记录，手术要素不适用",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0044",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "手术视图返回空集合：手术要素仅在本次住院有手术时才适用，而院内口径规则表尚未声明「空集合 = 该次住院无手术」，分不清「没做手术」与「没取到手术记录」，不判缺失也不判齐备。",
+      "naive_detail": "本次住院没有手术记录，手术要素不适用",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0045",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "手术视图返回空集合：手术要素仅在本次住院有手术时才适用，而院内口径规则表尚未声明「空集合 = 该次住院无手术」，分不清「没做手术」与「没取到手术记录」，不判缺失也不判齐备。",
+      "naive_detail": "本次住院没有手术记录，手术要素不适用",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0046",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-READMIT",
+      "engine_detail": "手术视图返回空集合：手术要素仅在本次住院有手术时才适用，而院内口径规则表尚未声明「空集合 = 该次住院无手术」，分不清「没做手术」与「没取到手术记录」，不判缺失也不判齐备。",
+      "naive_detail": "本次住院没有手术记录，手术要素不适用",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0047",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-READMIT",
+      "engine_detail": "手术视图返回空集合：手术要素仅在本次住院有手术时才适用，而院内口径规则表尚未声明「空集合 = 该次住院无手术」，分不清「没做手术」与「没取到手术记录」，不判缺失也不判齐备。",
+      "naive_detail": "本次住院没有手术记录，手术要素不适用",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0048",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-READMIT",
+      "engine_detail": "手术视图返回空集合：手术要素仅在本次住院有手术时才适用，而院内口径规则表尚未声明「空集合 = 该次住院无手术」，分不清「没做手术」与「没取到手术记录」，不判缺失也不判齐备。",
+      "naive_detail": "本次住院没有手术记录，手术要素不适用",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0049",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-READMIT",
+      "engine_detail": "手术视图返回空集合：手术要素仅在本次住院有手术时才适用，而院内口径规则表尚未声明「空集合 = 该次住院无手术」，分不清「没做手术」与「没取到手术记录」，不判缺失也不判齐备。",
+      "naive_detail": "本次住院没有手术记录，手术要素不适用",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0050",
+      "element": "手术",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-ENUM-OUT-OF-DOMAIN",
+      "engine_detail": "切口类型取值不在附录 A.2.1 的 4 值域内（清洁切口 / 清洁－污染切口 / 污染切口 / 感染切口），不猜它对应哪一类。",
+      "naive_detail": "切口类型取值不在 4 值域内：Ⅱ类切口",
+      "baseline_verdict": "conflict"
+    },
+    {
+      "case_id": "GOLD-0051",
+      "element": "手术",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-ENUM-OUT-OF-DOMAIN",
+      "engine_detail": "切口类型取值不在附录 A.2.1 的 4 值域内（清洁切口 / 清洁－污染切口 / 污染切口 / 感染切口），不猜它对应哪一类。",
+      "naive_detail": "切口类型取值不在 4 值域内：深部切口",
+      "baseline_verdict": "conflict"
+    },
+    {
+      "case_id": "GOLD-0052",
+      "element": "手术",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-ENUM-OUT-OF-DOMAIN",
+      "engine_detail": "切口类型取值不在附录 A.2.1 的 4 值域内（清洁切口 / 清洁－污染切口 / 污染切口 / 感染切口），不猜它对应哪一类。",
+      "naive_detail": "切口类型取值不在 4 值域内：其他",
+      "baseline_verdict": "conflict"
+    },
+    {
+      "case_id": "GOLD-0053",
+      "element": "手术",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-ENUM-OUT-OF-DOMAIN",
+      "engine_detail": "切口类型取值不在附录 A.2.1 的 4 值域内（清洁切口 / 清洁－污染切口 / 污染切口 / 感染切口），不猜它对应哪一类。",
+      "naive_detail": "切口类型取值不在 4 值域内：Ⅲ类切口",
+      "baseline_verdict": "conflict"
+    },
+    {
+      "case_id": "GOLD-0054",
+      "element": "手术",
+      "expected_verdict": "missing",
+      "actual_verdict": "missing",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-FIELD-MISSING",
+      "engine_detail": "有手术记录但切口类型为空：附录 A.2.1 必需要素缺失",
+      "naive_detail": "缺少切口类型",
+      "baseline_verdict": "missing"
+    },
+    {
+      "case_id": "GOLD-0055",
+      "element": "抗菌药物",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "",
+      "engine_detail": "抗菌药物医嘱可取且带状态位：停嘱与未开可区分，使用情况已核清（要素齐备指的是「信息取到了」，不是「用过药」）",
+      "naive_detail": "抗菌药物医嘱已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0056",
+      "element": "抗菌药物",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "",
+      "engine_detail": "抗菌药物医嘱可取且带状态位：停嘱与未开可区分，使用情况已核清（要素齐备指的是「信息取到了」，不是「用过药」）",
+      "naive_detail": "抗菌药物医嘱已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0057",
+      "element": "抗菌药物",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "",
+      "engine_detail": "抗菌药物医嘱可取且带状态位：停嘱与未开可区分，使用情况已核清（要素齐备指的是「信息取到了」，不是「用过药」）",
+      "naive_detail": "抗菌药物医嘱已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0058",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "医嘱视图无状态位：无法区分「已开未停」与「已停」，更无法区分「停嘱」与「未开具」，抗菌药物使用情况不可判读。缺状态位的医嘱：美罗培南",
+      "naive_detail": "抗菌药物医嘱已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0059",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "医嘱视图无状态位：无法区分「已开未停」与「已停」，更无法区分「停嘱」与「未开具」，抗菌药物使用情况不可判读。缺状态位的医嘱：利奈唑胺、头孢他啶、左氧氟沙星",
+      "naive_detail": "抗菌药物医嘱已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0060",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "医嘱视图无状态位：无法区分「已开未停」与「已停」，更无法区分「停嘱」与「未开具」，抗菌药物使用情况不可判读。缺状态位的医嘱：哌拉西林他唑巴坦、替加环素、利奈唑胺",
+      "naive_detail": "抗菌药物医嘱已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0061",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "抗菌药物医嘱列表为空：无法区分「该次住院未开具抗菌药物」与「医嘱视图未取到」，不按未用药采信。",
+      "naive_detail": "本次住院没有抗菌药物医嘱",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0062",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "抗菌药物医嘱列表为空：无法区分「该次住院未开具抗菌药物」与「医嘱视图未取到」，不按未用药采信。",
+      "naive_detail": "本次住院没有抗菌药物医嘱",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0063",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "抗菌药物医嘱列表为空：无法区分「该次住院未开具抗菌药物」与「医嘱视图未取到」，不按未用药采信。",
+      "naive_detail": "本次住院没有抗菌药物医嘱",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0064",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-UNDECIDABLE",
+      "engine_detail": "抗菌药物医嘱列表为空：无法区分「该次住院未开具抗菌药物」与「医嘱视图未取到」，不按未用药采信。",
+      "naive_detail": "本次住院没有抗菌药物医嘱",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0065",
+      "element": "体温",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "体温单可取，送检日期 2026-02-01 的 ±1 日采样窗内有 1 条体温记录，最近采样时点 2026-02-01T15:00:00（距送检日期 0 日，体温 38.2℃）",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0066",
+      "element": "体温",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "体温单可取，送检日期 2026-03-07 的 ±1 日采样窗内有 2 条体温记录，最近采样时点 2026-03-07T17:00:00（距送检日期 0 日，体温 38.1℃）",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0067",
+      "element": "体温",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "",
+      "engine_detail": "体温单可取，送检日期 2026-01-25 的 ±1 日采样窗内有 1 条体温记录，最近采样时点 2026-01-25T17:00:00（距送检日期 0 日，体温 37.1℃）",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0068",
+      "element": "体温",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-TEMP-SAMPLING",
+      "engine_detail": "送检日期 2026-03-21 的 ±1 日采样窗内无体温记录：体温单本身在，缺的是采样时点，不判要素缺失。",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0069",
+      "element": "体温",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-TEMP-SAMPLING",
+      "engine_detail": "送检日期 2026-03-07 的 ±1 日采样窗内无体温记录：体温单本身在，缺的是采样时点，不判要素缺失。",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0070",
+      "element": "体温",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-TEMP-SAMPLING",
+      "engine_detail": "送检日期 2026-01-26 的 ±1 日采样窗内无体温记录：体温单本身在，缺的是采样时点，不判要素缺失。",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0071",
+      "element": "体温",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-TEMP-SAMPLING",
+      "engine_detail": "送检日期 2026-01-17 的 ±1 日采样窗内无体温记录：体温单本身在，缺的是采样时点，不判要素缺失。",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0072",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-MULTI-CULTURE",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0073",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-MULTI-CULTURE",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0074",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-MULTI-CULTURE",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0075",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-MULTI-CULTURE",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0076",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-IDEMPOTENT-DUP",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0077",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-IDEMPOTENT-DUP",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0078",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-IDEMPOTENT-DUP",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0079",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-IDEMPOTENT-DUP",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0080",
+      "element": "培养",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-RULE-VERSION-STALE",
+      "engine_detail": "药敏整段为空：药敏未回报，不等于药敏阴性，无法判定药敏结果是否齐备。回报单上既没有药名也没有结果时分不清「未做药敏」与「做了未回报」，本产品不替检验科填，判不可判定交人工。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0081",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-RULE-VERSION-STALE",
+      "engine_detail": "手术视图返回空集合：手术要素仅在本次住院有手术时才适用，而院内口径规则表尚未声明「空集合 = 该次住院无手术」，分不清「没做手术」与「没取到手术记录」，不判缺失也不判齐备。",
+      "naive_detail": "本次住院没有手术记录，手术要素不适用",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0082",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5@v2",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-RULE-VERSION-STALE",
+      "engine_detail": "抗菌药物医嘱列表为空：无法区分「该次住院未开具抗菌药物」与「医嘱视图未取到」，不按未用药采信。",
+      "naive_detail": "本次住院没有抗菌药物医嘱",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0083",
+      "element": "体温",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-RULE-VERSION-STALE",
+      "engine_detail": "送检日期 2026-02-16 的 ±1 日采样窗内无体温记录：体温单本身在，缺的是采样时点，不判要素缺失。",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0084",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-CROSS-DEPT",
+      "engine_detail": "要素分散跨科室：记录归属科室 0901 ≠ 监测归属科室 0501，该要素不可判（不判缺失，也不跨科室借用）。",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0085",
+      "element": "手术",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.1",
+      "actual_basis": "WS/T 312—2023 附录 A.2.1@v2",
+      "negative_category": "NEG-CROSS-DEPT",
+      "engine_detail": "要素分散跨科室：记录归属科室 0601 ≠ 监测归属科室 1001，该要素不可判（不判缺失，也不跨科室借用）。",
+      "naive_detail": "切口类型已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0086",
+      "element": "抗菌药物",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 §6.3.5",
+      "actual_basis": "WS/T 312—2023 §6.3.5@v2",
+      "negative_category": "NEG-CROSS-DEPT",
+      "engine_detail": "要素分散跨科室：记录归属科室 0901 ≠ 监测归属科室 0301，该要素不可判（不判缺失，也不跨科室借用）。",
+      "naive_detail": "抗菌药物医嘱已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0087",
+      "element": "体温",
+      "expected_verdict": "undetermined",
+      "actual_verdict": "undetermined",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-CROSS-DEPT",
+      "engine_detail": "要素分散跨科室：记录归属科室 0902 ≠ 监测归属科室 0301，该要素不可判（不判缺失，也不跨科室借用）。",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0088",
+      "element": "培养",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SOURCE-CONFLICT",
+      "engine_detail": "药敏取值不一致或越界（附录 A.2.2 / A.3.5）：需人工核对以哪张表为准，本产品不替院感科选边。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0089",
+      "element": "培养",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-SOURCE-CONFLICT",
+      "engine_detail": "药敏取值不一致或越界（附录 A.2.2 / A.3.5）：需人工核对以哪张表为准，本产品不替院感科选边。",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0090",
+      "element": "体温",
+      "expected_verdict": "conflict",
+      "actual_verdict": "conflict",
+      "expected_basis": "WS/T 312—2023 附录 A.3.5",
+      "actual_basis": "WS/T 312—2023 附录 A.3.5@v2",
+      "negative_category": "NEG-SOURCE-CONFLICT",
+      "engine_detail": "同一时刻体温取值不一致（护理体温单与设备采集各记一条），按附录 A.3.5「医院感染信息的来源」须逐来源比对，不自行取其一。",
+      "naive_detail": "体温记录已取到",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0091",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-MISJUDGE",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0092",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-MISJUDGE",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    },
+    {
+      "case_id": "GOLD-0093",
+      "element": "培养",
+      "expected_verdict": "complete",
+      "actual_verdict": "complete",
+      "expected_basis": "WS/T 312—2023 附录 A.2.2",
+      "actual_basis": "WS/T 312—2023 附录 A.2.2@v2",
+      "negative_category": "NEG-MISJUDGE",
+      "engine_detail": "培养要素齐备：病原体培养标本名称 / 送检日期 / 病原体名称 / 药物敏感试验结果",
+      "naive_detail": "病原学三项已填",
+      "baseline_verdict": "complete"
+    }
+  ]
+}

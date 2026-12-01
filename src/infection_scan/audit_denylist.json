@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "note": "产出件安全审计的 PII 黑名单（唯一真源）。扫描器（src/infection_scan/audit.py）与测试（tests/test_audit_redaction.py）共用这一份；tests/fixtures/pii_denylist.json 是指向本文件的软链，不存在第二份副本。",
+  "field_name_tokens": [
+    "姓名",
+    "床号",
+    "身份证",
+    "证件号",
+    "门诊号",
+    "手机号",
+    "联系电话"
+  ],
+  "field_name_exact": [
+    "patient_name",
+    "patientname",
+    "bed_no",
+    "bed_number",
+    "id_card",
+    "id_card_no",
+    "id_number",
+    "outpatient_no",
+    "phone",
+    "mobile",
+    "telephone"
+  ],
+  "value_patterns": [
+    {
+      "code": "PII_VALUE_ID_CARD_18",
+      "description": "18 位身份证号样式（末位可为 X）",
+      "regex": "(?<![0-9A-Za-z_.])[0-9]{17}[0-9Xx](?![0-9A-Za-z_.])"
+    },
+    {
+      "code": "PII_VALUE_PHONE_11",
+      "description": "11 位中国大陆手机号样式",
+      "regex": "(?<![0-9A-Za-z_.])1[3-9][0-9]{9}(?![0-9A-Za-z_.])"
+    }
+  ],
+  "label_value_regex": "(?P<label>患者姓名|病人姓名|姓名|床号|身份证号|身份证|证件号码|证件号|门诊号|手机号码|手机号|联系电话号码|联系电话)\\s*[:：=]\\s*(?P<value>[^\\s,，;；|\"'<>()\\[\\]{}]{1,64})",
+  "case_key": {
+    "canonical_regex": "^[0-9a-f]{16}#[0-9]+$",
+    "candidate_regex": "(?<![0-9a-fA-F])[0-9a-f]{6,}#[0-9]+",
+    "note": "病例主键 = HMAC(住院号) 派生的 16 位十六进制 + '#' + 住院次数；长度固定、不含原始住院号、不可反解"
+  },
+  "artifact_targets": [
+    "out",
+    "reports",
+    "data",
+    "logs"
+  ],
+  "text_suffixes": [
+    ".md",
+    ".txt",
+    ".log",
+    ".html",
+    ".htm",
+    ".csv",
+    ".tsv",
+    ".json",
+    ".jsonl"
+  ],
+  "structured_suffixes": [
+    ".json",
+    ".jsonl",
+    ".csv",
+    ".tsv"
+  ]
+}

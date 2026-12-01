@@ -1,0 +1,291 @@
+{
+  "contract_version": "v1",
+  "title": "医院感染病例上报字段契约（出站）",
+  "basis": "WS/T 312—2023 附录 A.2（监测内容 · 最小数据量要求）+ §6.3.5 + §6.3.6",
+  "basis_note": "本契约是 spec.md「上报字段规范」表的机读镜像：字段名 / 类型 / 必填 / 依据条款号逐条对齐，构造 body 与测试共用这一份，避免两处各写一份。",
+  "endpoint": {
+    "method": "POST",
+    "path": "/api/v1/infection-cases",
+    "base_url_env": "INFECTION_REPORT_BASE_URL",
+    "token_env": "INFECTION_REPORT_TOKEN",
+    "content_type": "application/json"
+  },
+  "headers": {
+    "authorization": "Authorization: Bearer {infection_report_token}",
+    "idempotency": "Idempotency-Key: {case_key}|{period}|{rule_version}",
+    "idempotency_format": "{case_key}|{period}|{rule_version}"
+  },
+  "response": {
+    "receipt_field": "receipt_no",
+    "note": "回执号取响应体的 receipt_no 字段（字符串，非空）。响应体不是 JSON、或没有回执号 → 报 REPORT_BAD_RESPONSE / REPORT_RECEIPT_MISSING，不把「发出去了」当成功 —— 没有回执号就不算已上报。",
+    "idempotent_replay": "同一个 Idempotency-Key 重复投递，对端应返回同一个回执号（本产品不替对端实现幂等，只负责把键发对）。"
+  },
+  "field_order": [
+    "monitor_month",
+    "inpatient_no",
+    "inpatient_times",
+    "dept_code",
+    "dept_name",
+    "bed_no",
+    "sex",
+    "age",
+    "admission_date",
+    "discharge_date",
+    "inpatient_days",
+    "cost_total",
+    "diagnosis",
+    "disease_outcome",
+    "incision_type",
+    "infection_date",
+    "infection_diagnosis",
+    "infection_relation",
+    "risk_factors",
+    "culture_specimen",
+    "culture_send_date",
+    "pathogen_name",
+    "susceptibility_result",
+    "antibiotic_usage",
+    "temperature_record"
+  ],
+  "fields": [
+    {
+      "name": "monitor_month",
+      "type": "string",
+      "format": "YYYY-MM",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "监测月份",
+      "note": "取候选的监测月份 period（幂等键第二段）。"
+    },
+    {
+      "name": "inpatient_no",
+      "type": "string",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "住院号",
+      "note": "由院内病例基础视图按 (住院号, 住院次数) 提供；case_key 是 HMAC 派生物，不可反解，写回时须回原始住院号。"
+    },
+    {
+      "name": "inpatient_times",
+      "type": "integer",
+      "required": true,
+      "basis": "病例主键组成部分（住院号 + 住院次数）",
+      "standard_field": "（标准未列入上报最小数据量）",
+      "confirmed": false,
+      "note": "（经验推断 · 待院方确认）标准 A.2.1 未把住院次数列进上报最小数据量，但它是本产品的病例主键组成部分，随报文带出以便对端定位「同号不同次」的两例。"
+    },
+    {
+      "name": "dept_code",
+      "type": "string",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "科室"
+    },
+    {
+      "name": "dept_name",
+      "type": "string",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "科室"
+    },
+    {
+      "name": "bed_no",
+      "type": "string",
+      "required": true,
+      "waivable_by_policy": true,
+      "policy": "bed_no_policy",
+      "policy_values": ["omit", "raw", "masked"],
+      "policy_default": "omit",
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "床号",
+      "note": "床号是唯一「可按院内口径豁免」的必填字段：默认 omit（不随上报带出床号），raw / masked 由院内口径显式选择。被豁免的字段记进 waived 清单（可审计，不静默丢）。"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "性别"
+    },
+    {
+      "name": "age",
+      "type": "integer",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "年龄"
+    },
+    {
+      "name": "admission_date",
+      "type": "date",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "入院日期"
+    },
+    {
+      "name": "discharge_date",
+      "type": "date",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "出院日期"
+    },
+    {
+      "name": "inpatient_days",
+      "type": "integer",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "住院天数"
+    },
+    {
+      "name": "cost_total",
+      "type": "decimal",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "住院费用"
+    },
+    {
+      "name": "diagnosis",
+      "type": "array",
+      "item_type": "object",
+      "item_fields": { "name": "string", "code": "string" },
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "疾病诊断"
+    },
+    {
+      "name": "disease_outcome",
+      "type": "string",
+      "enum": "disease_outcome",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "疾病转归"
+    },
+    {
+      "name": "incision_type",
+      "type": "string",
+      "enum": "incision_type",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "standard_field": "切口类型"
+    },
+    {
+      "name": "infection_date",
+      "type": "date",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.2",
+      "standard_field": "感染日期"
+    },
+    {
+      "name": "infection_diagnosis",
+      "type": "array",
+      "item_type": "string",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.2",
+      "standard_field": "感染诊断"
+    },
+    {
+      "name": "infection_relation",
+      "type": "string",
+      "enum": "infection_relation",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.2",
+      "standard_field": "感染与原发疾病的关系"
+    },
+    {
+      "name": "risk_factors",
+      "type": "array",
+      "item_type": "string",
+      "enum": "risk_factors",
+      "required": true,
+      "empty_not_allowed": true,
+      "basis": "WS/T 312—2023 附录 A.2.2",
+      "standard_field": "医院感染风险因素",
+      "note": "来源不可判定（视图分不清「无」与「未记录」）时拒绝写回，不按「无」采信 —— 报 REPORT_FIELD_UNDETERMINED。"
+    },
+    {
+      "name": "culture_specimen",
+      "type": "string",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.2",
+      "standard_field": "病原体培养标本名称"
+    },
+    {
+      "name": "culture_send_date",
+      "type": "date",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.2",
+      "standard_field": "送检日期"
+    },
+    {
+      "name": "pathogen_name",
+      "type": "string",
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.2",
+      "standard_field": "病原体名称"
+    },
+    {
+      "name": "susceptibility_result",
+      "type": "array",
+      "item_type": "object",
+      "item_fields": { "drug": "string", "result": "string" },
+      "required": true,
+      "basis": "WS/T 312—2023 附录 A.2.2",
+      "standard_field": "药物敏感试验结果"
+    },
+    {
+      "name": "antibiotic_usage",
+      "type": "array",
+      "item_type": "object",
+      "item_fields": { "name": "string", "start": "string", "stop": "string", "status": "string" },
+      "required": true,
+      "basis": "WS/T 312—2023 §6.3.5",
+      "standard_field": "抗菌药物的使用情况"
+    },
+    {
+      "name": "temperature_record",
+      "type": "array",
+      "item_type": "object",
+      "item_fields": { "time": "string", "value": "number" },
+      "required": true,
+      "basis": "WS/T 312—2023 §6.3.5（风险因素来源）",
+      "standard_field": "（标准未把体温单列入上报最小数据量）",
+      "confirmed": false,
+      "note": "（经验推断 · 待院方确认）体温记录是感染相关风险因素（附录 A.2.2）的取数来源，随报文带出便于对端复核。"
+    }
+  ],
+  "enums": {
+    "disease_outcome": ["治愈", "好转", "未愈", "死亡", "其他"],
+    "incision_type": ["清洁切口", "清洁－污染切口", "污染切口", "感染切口"],
+    "infection_relation": ["无影响", "加重病情", "直接死亡", "间接死亡"],
+    "risk_factors": [
+      "动静脉插管",
+      "泌尿道插管",
+      "使用有创呼吸机",
+      "气管插管",
+      "气管切开",
+      "使用肾上腺皮质激素",
+      "放射治疗",
+      "抗肿瘤化学治疗",
+      "免疫抑制剂"
+    ]
+  },
+  "excluded_fields": [
+    {
+      "name": "patient_name",
+      "standard_field": "姓名",
+      "basis": "WS/T 312—2023 附录 A.2.1",
+      "sent_in_body": false,
+      "reason": "可识别明细：本产品的任何报文与产出件都不带姓名（产出件脱敏纪律，见 ingest/normalize.py 的 PII 口径）；院感监测系统侧按住院号回填。"
+    }
+  ],
+  "external_references": [
+    {
+      "name": "ws670_extension_fields",
+      "standard_field": "WS 670 扩展字段",
+      "basis": "WS/T 312—2023 §6.3.6",
+      "standard_text": "上报资料至少应满足 WS 670 的要求",
+      "status": "external_reference_placeholder",
+      "sent_in_body": false,
+      "note": "WS 670 正文不在 domain/ 资产层，字段名待院方核版本号后补齐；严禁臆造字段名。本轮请求体不含任何 WS 670 扩展字段。"
+    }
+  ]
+}

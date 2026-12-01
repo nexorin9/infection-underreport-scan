@@ -1,0 +1,403 @@
+{
+  "version": "1.0",
+  "title": "CaseRecord 内部统一结构契约（三路取数共用）",
+  "note": "三路取数（只读 SQL 视图 / 文件投递 / 集成平台 REST+HL7）必须产出同一份 CaseRecord。本清单是字段名、类型、必填与空值约定的唯一真源：三路 adapter 与一致性对拍测试都读它，避免各写各的。null 约定全项目统一：null = 该来源未取到（不可判），[] = 取到了但为空集合（要素缺失）。二者不可混。",
+  "fields": [
+    {
+      "name": "case_key",
+      "type": "string",
+      "required": true,
+      "null_convention": "空串 = 病例绑定不上（挂起待人工处理），非空 = HMAC(住院号)#住院次数",
+      "group": "identity"
+    },
+    {
+      "name": "inpatient_times",
+      "type": "integer",
+      "required": true,
+      "null_convention": "0 = 住院次数未取到或非法；≥1 才是合法住院次",
+      "group": "identity"
+    },
+    {
+      "name": "inpatient_times_raw",
+      "type": "string",
+      "required": false,
+      "null_convention": "空串 = 未保留原文；非空 = 住院次数的原始文本（判定层按附录 A.1 拒判用）",
+      "group": "identity"
+    },
+    {
+      "name": "dept_code",
+      "type": "string",
+      "required": false,
+      "null_convention": "空串 = 该来源未取到科室编码",
+      "group": "culture"
+    },
+    {
+      "name": "dept_name",
+      "type": "string",
+      "required": false,
+      "null_convention": "空串 = 该来源未取到科室名称",
+      "group": "culture"
+    },
+    {
+      "name": "specimen_no",
+      "type": "string",
+      "required": true,
+      "null_convention": "空串 = 标本身份取不到（该行进待人工处理清单，不入库）",
+      "group": "culture"
+    },
+    {
+      "name": "specimen_type",
+      "type": "string",
+      "required": false,
+      "null_convention": "空串 = 未取到标本类型",
+      "group": "culture"
+    },
+    {
+      "name": "pathogen_name",
+      "type": "string",
+      "required": true,
+      "null_convention": "空串 = 病原体取不到；同名不同属不做模糊合并",
+      "group": "culture"
+    },
+    {
+      "name": "susceptibility",
+      "type": "list[object]",
+      "item_keys": [
+        "drug",
+        "result"
+      ],
+      "required": true,
+      "null_convention": "[] = 药敏整段为空（判 undetermined，不判 missing）",
+      "group": "culture"
+    },
+    {
+      "name": "culture_send_date",
+      "type": "date",
+      "required": false,
+      "null_convention": "null = 送检日期未取到（判 missing）",
+      "group": "culture"
+    },
+    {
+      "name": "culture_report_time",
+      "type": "datetime",
+      "required": false,
+      "null_convention": "null = 回报时间未取到",
+      "group": "culture"
+    },
+    {
+      "name": "diagnosis",
+      "type": "list[object]|null",
+      "item_keys": [
+        "name",
+        "code",
+        "time",
+        "dept",
+        "category"
+      ],
+      "required": false,
+      "null_convention": "null = 该来源未取到（不可判）；[] = 取到了但该病例无诊断行；条目里的 category=感染诊断 的算感染诊断（附录 A.2.2），其余算疾病诊断（附录 A.2.1）",
+      "group": "context"
+    },
+    {
+      "name": "operation",
+      "type": "list[object]|null",
+      "item_keys": [
+        "name",
+        "code",
+        "time",
+        "incision_type",
+        "dept"
+      ],
+      "required": false,
+      "null_convention": "null = 该来源未取到（不可判）；[] = 取到了但该病例无手术行",
+      "group": "context"
+    },
+    {
+      "name": "antibiotic_order",
+      "type": "list[object]|null",
+      "item_keys": [
+        "name",
+        "start",
+        "stop",
+        "status",
+        "dept"
+      ],
+      "required": false,
+      "null_convention": "null = 该来源未取到（不可判）；[] = 取到了但该病例无医嘱行",
+      "group": "context"
+    },
+    {
+      "name": "temperature",
+      "type": "list[object]|null",
+      "item_keys": [
+        "time",
+        "value",
+        "dept"
+      ],
+      "required": false,
+      "null_convention": "null = 该来源未取到（不可判）；[] = 取到了但该病例无体温行",
+      "group": "context"
+    },
+    {
+      "name": "risk_factors",
+      "type": "list[string]|null",
+      "required": false,
+      "null_convention": "null = 该来源未取到；[] = 取到了但值为空（「无风险因素」与「未记录」不可区分时判 undetermined）",
+      "group": "context"
+    },
+    {
+      "name": "infection_relation",
+      "type": "string|null",
+      "required": false,
+      "null_convention": "null = 未取到或口径未定义；非空取值须落在 4 值域内，越界判 conflict",
+      "group": "context"
+    },
+    {
+      "name": "source_views",
+      "type": "list[string]",
+      "required": false,
+      "null_convention": "本批实际读到的来源清单 + 标「（未取到）」的来源；载体相关，不参与逐字段对拍",
+      "group": "carrier"
+    },
+    {
+      "name": "binding_status",
+      "type": "string",
+      "required": true,
+      "null_convention": "bound = 绑定成功；pending_binding = 绑定不上（挂起待人工处理）",
+      "group": "identity"
+    },
+    {
+      "name": "binding_note",
+      "type": "string",
+      "required": false,
+      "null_convention": "空串 = 无备注；非空说明绑定口径（载体相关措辞，不参与逐字段对拍）",
+      "group": "carrier"
+    }
+  ],
+  "content_fields": [
+    "case_key",
+    "inpatient_times",
+    "inpatient_times_raw",
+    "dept_code",
+    "dept_name",
+    "specimen_no",
+    "specimen_type",
+    "pathogen_name",
+    "susceptibility",
+    "culture_send_date",
+    "culture_report_time",
+    "diagnosis",
+    "operation",
+    "antibiotic_order",
+    "temperature",
+    "risk_factors",
+    "infection_relation",
+    "binding_status"
+  ],
+  "carrier_fields": [
+    "source_views",
+    "binding_note"
+  ],
+  "routes": {
+    "db": {
+      "label": "只读 SQL 视图",
+      "views": [
+        {
+          "name": "LIS_培养视图",
+          "kind": "culture",
+          "required_columns": [
+            "标本号",
+            "标本类型",
+            "病原体名称",
+            "药物名称",
+            "敏感结果",
+            "送检日期",
+            "回报时间",
+            "住院号",
+            "住院次数",
+            "科室编码",
+            "科室名称"
+          ]
+        },
+        {
+          "name": "HIS_诊断视图",
+          "kind": "diagnosis",
+          "required_columns": [
+            "住院号",
+            "住院次数",
+            "诊断名称",
+            "诊断编码",
+            "诊断时间",
+            "科室编码",
+            "科室名称"
+          ]
+        },
+        {
+          "name": "HIS_手术视图",
+          "kind": "operation",
+          "required_columns": [
+            "住院号",
+            "住院次数",
+            "手术名称",
+            "手术编码",
+            "手术时间",
+            "切口类型",
+            "科室编码",
+            "科室名称"
+          ]
+        },
+        {
+          "name": "HIS_抗菌药物医嘱视图",
+          "kind": "antibiotic",
+          "required_columns": [
+            "住院号",
+            "住院次数",
+            "药品名称",
+            "开始时间",
+            "停嘱时间",
+            "医嘱状态",
+            "科室编码",
+            "科室名称"
+          ]
+        },
+        {
+          "name": "护理_体温视图",
+          "kind": "temperature",
+          "required_columns": [
+            "住院号",
+            "住院次数",
+            "测量时间",
+            "体温值",
+            "科室编码",
+            "科室名称"
+          ]
+        }
+      ]
+    },
+    "file": {
+      "label": "检验科 / 科室文件投递",
+      "delivery_columns": [
+        "标本号",
+        "标本类型",
+        "病原体名称",
+        "药物名称",
+        "敏感结果",
+        "送检日期",
+        "回报时间",
+        "住院号",
+        "住院次数",
+        "科室编码",
+        "科室名称"
+      ],
+      "context_files": [
+        {
+          "kind": "diagnosis",
+          "signature_columns": [
+            "诊断名称"
+          ],
+          "required_columns": [
+            "住院号",
+            "住院次数",
+            "诊断名称"
+          ]
+        },
+        {
+          "kind": "operation",
+          "signature_columns": [
+            "手术名称"
+          ],
+          "required_columns": [
+            "住院号",
+            "住院次数",
+            "手术名称"
+          ]
+        },
+        {
+          "kind": "antibiotic",
+          "signature_columns": [
+            "药品名称"
+          ],
+          "required_columns": [
+            "住院号",
+            "住院次数",
+            "药品名称"
+          ]
+        },
+        {
+          "kind": "temperature",
+          "signature_columns": [
+            "测量时间",
+            "体温值"
+          ],
+          "required_columns": [
+            "住院号",
+            "住院次数",
+            "测量时间",
+            "体温值"
+          ]
+        }
+      ]
+    },
+    "api": {
+      "label": "集成平台 REST / HL7 v2 前置机",
+      "item_keys": {
+        "specimen_no": [
+          "标本号",
+          "specimen_no"
+        ],
+        "specimen_type": [
+          "标本类型",
+          "specimen_type"
+        ],
+        "pathogen_name": [
+          "病原体名称",
+          "pathogen_name"
+        ],
+        "send_date": [
+          "送检日期",
+          "culture_send_date"
+        ],
+        "report_time": [
+          "回报时间",
+          "culture_report_time"
+        ],
+        "inpatient_no": [
+          "住院号",
+          "inpatient_no"
+        ],
+        "inpatient_times": [
+          "住院次数",
+          "inpatient_times"
+        ],
+        "dept_code": [
+          "科室编码",
+          "dept_code"
+        ],
+        "dept_name": [
+          "科室名称",
+          "dept_name"
+        ],
+        "susceptibility": [
+          "susceptibility",
+          "药敏结果"
+        ],
+        "diagnosis": [
+          "诊断",
+          "diagnosis"
+        ],
+        "operation": [
+          "手术",
+          "operation"
+        ],
+        "antibiotic_order": [
+          "抗菌药物",
+          "antibiotic_order"
+        ],
+        "temperature": [
+          "体温",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

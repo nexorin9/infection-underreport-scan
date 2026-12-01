@@ -1,0 +1,43 @@
+# 运行时与凭据
+.env
+.env.local
+*.local
+data/
+logs/
+out/
+inbox/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.benchmarks/
+.coverage
+coverage/
+htmlcov/
+
+# 前端与构建
+node_modules/
+.next/
+.nuxt/
+target/
+
+# 轮次元数据（不属于产品）
+score.json
+progress.txt
+task.json
+ideas.md
+research.md
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/

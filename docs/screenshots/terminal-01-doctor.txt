@@ -1,0 +1,54 @@
+$ /Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_086_20261130_111904/infection-underreport-scan/.venv/bin/python -m infection_scan.cli doctor
+# 工作目录：/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_086_20261130_111904/infection-underreport-scan
+# 采集时刻：2026-12-01 16:23:26
+# 退出码：1
+# —— 以下为该命令的真实终端输出（未编辑）——
+医院感染监测漏报筛查系统 · 部署自检
+  体检时刻：2026-12-01 16:23:26
+
+  [fail] LIS 只读视图
+         说明：视图 LIS_培养视图 不可用：LIS 只读连接串或账号未配置
+         错误码：LIS_DB_CREDENTIAL_MISSING
+         建议：在部署环境的 .env 中补齐该只读账号配置后重启服务
+  [fail] HIS 只读视图
+         说明：视图 HIS_诊断视图 不可用：HIS 只读连接串或账号未配置
+         错误码：LIS_DB_CREDENTIAL_MISSING
+         建议：在部署环境的 .env 中补齐该只读账号配置后重启服务
+  [fail] 集成平台 REST 接口
+         说明：环境变量 LIS_BASE_URL 未配置
+         错误码：LIS_API_CREDENTIAL_MISSING
+         建议：在部署环境的 .env 中补齐 LIS_BASE_URL 与 LIS_TOKEN 后重启服务
+  [fail] 检验科投递目录
+         说明：目录不存在：inbox
+         错误码：FILE_INBOX_NOT_FOUND
+         建议：确认 INFECTION_SCAN_INBOX 指向的投递目录存在且可读；确认后重投本批
+  [fail] 院感监测系统上报接口
+         说明：环境变量 INFECTION_REPORT_BASE_URL 未配置
+         错误码：REPORT_CREDENTIAL_MISSING
+         建议：在部署环境的 .env 中补齐 INFECTION_REPORT_BASE_URL 与 INFECTION_REPORT_TOKEN 后重启服务
+  [ok  ] 本地状态库
+         说明：状态库可写：data/infection_scan.sqlite3
+  [warn] 病例主键密钥
+         说明：CASE_KEY_SECRET 未配置，用的是开发期默认串
+         错误码：DOCTOR_CASE_KEY_SECRET_DEFAULT
+         建议：在部署环境配置 CASE_KEY_SECRET（足够长的随机串）后重启服务；换密钥会让历史病例键对不上
+  [ok  ] 体检过程未产生写请求
+         说明：出站写请求计数保持 0（体检只做只读探测）
+
+  自检结论：8 项检查，2 项正常、1 项告警、5 项失败
+  失败项 5 个：LIS 只读视图、HIS 只读视图、集成平台 REST 接口、检验科投递目录、院感监测系统上报接口（按上面「建议」逐项处理后重跑 doctor）
+  本次体检只做只读探测，出站写请求 0 次。
+{"ts": "2026-12-01T08:23:26.650+00:00", "level": "ERROR", "event": "doctor.check", "code": "LIS_DB_CREDENTIAL_MISSING", "carrier": "LIS_培养视图", "case_key": "", "duration_ms": 2.677, "message": "视图 LIS_培养视图 不可用：LIS 只读连接串或账号未配置", "check": "lis_db", "status": "fail"}
+{"ts": "2026-12-01T08:23:26.652+00:00", "level": "ERROR", "event": "doctor.check", "code": "LIS_DB_CREDENTIAL_MISSING", "carrier": "HIS_诊断视图", "case_key": "", "duration_ms": 0.009000000000000001, "message": "视图 HIS_诊断视图 不可用：HIS 只读连接串或账号未配置", "check": "his_db", "status": "fail"}
+{"ts": "2026-12-01T08:23:26.652+00:00", "level": "ERROR", "event": "doctor.check", "code": "LIS_API_CREDENTIAL_MISSING", "carrier": "", "case_key": "", "duration_ms": 0.002, "message": "环境变量 LIS_BASE_URL 未配置", "check": "lis_api", "status": "fail"}
+{"ts": "2026-12-01T08:23:26.652+00:00", "level": "ERROR", "event": "doctor.check", "code": "FILE_INBOX_NOT_FOUND", "carrier": "inbox", "case_key": "", "duration_ms": 0.012, "message": "目录不存在：inbox", "check": "inbox", "status": "fail"}
+{"ts": "2026-12-01T08:23:26.652+00:00", "level": "ERROR", "event": "doctor.check", "code": "REPORT_CREDENTIAL_MISSING", "carrier": "", "case_key": "", "duration_ms": 0.002, "message": "环境变量 INFECTION_REPORT_BASE_URL 未配置", "check": "report_api", "status": "fail"}
+{"ts": "2026-12-01T08:23:26.652+00:00", "level": "INFO", "event": "doctor.check", "code": "", "carrier": "", "case_key": "", "duration_ms": 0.025, "message": "状态库可写：data/infection_scan.sqlite3", "check": "local_db", "status": "ok"}
+{"ts": "2026-12-01T08:23:26.652+00:00", "level": "WARNING", "event": "doctor.check", "code": "DOCTOR_CASE_KEY_SECRET_DEFAULT", "carrier": "", "case_key": "", "duration_ms": 0.001, "message": "CASE_KEY_SECRET 未配置，用的是开发期默认串", "check": "case_key_secret", "status": "warn"}
+{"ts": "2026-12-01T08:23:26.652+00:00", "level": "INFO", "event": "doctor.check", "code": "", "carrier": "", "case_key": "", "duration_ms": 0.0, "message": "出站写请求计数保持 0（体检只做只读探测）", "check": "outbound_guard", "status": "ok"}
+{"ts": "2026-12-01T08:23:26.652+00:00", "level": "ERROR", "event": "doctor.summary", "code": "", "carrier": "", "case_key": "", "duration_ms": 2.7520000000000002, "message": "8 项检查，2 正常 / 1 告警 / 5 失败", "exit_code": "1"}
+  ! LIS 只读视图：LIS_DB_CREDENTIAL_MISSING 视图 LIS_培养视图 不可用：LIS 只读连接串或账号未配置 → 在部署环境的 .env 中补齐该只读账号配置后重启服务
+  ! HIS 只读视图：LIS_DB_CREDENTIAL_MISSING 视图 HIS_诊断视图 不可用：HIS 只读连接串或账号未配置 → 在部署环境的 .env 中补齐该只读账号配置后重启服务
+  ! 集成平台 REST 接口：LIS_API_CREDENTIAL_MISSING 环境变量 LIS_BASE_URL 未配置 → 在部署环境的 .env 中补齐 LIS_BASE_URL 与 LIS_TOKEN 后重启服务
+  ! 检验科投递目录：FILE_INBOX_NOT_FOUND 目录不存在：inbox → 确认 INFECTION_SCAN_INBOX 指向的投递目录存在且可读；确认后重投本批
+  ! 院感监测系统上报接口：REPORT_CREDENTIAL_MISSING 环境变量 INFECTION_REPORT_BASE_URL 未配置 → 在部署环境的 .env 中补齐 INFECTION_REPORT_BASE_URL 与 INFECTION_REPORT_TOKEN 后重启服务

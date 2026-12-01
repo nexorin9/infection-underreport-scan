@@ -1,0 +1,289 @@
+/* ============================================================================
+ * 医院感染监测漏报筛查系统 · 设计令牌（唯一真源）
+ * ----------------------------------------------------------------------------
+ * 硬约束：uis/UI_BASELINE.md（令牌先行 / 一屏一个主角 / 七态齐备）
+ * 同源镜像：web/static/tokens.json（Python 侧导出周报、CSV 复用同一套色值）
+ * 种子来源：design-system/default/tokens.css（自动生成草案）→ 按基线第二节至
+ *           第六节改写，改写要点见 docs/DESIGN.md「与自动生成草案的差异」。
+ *
+ * 纪律：界面代码（HTML / CSS / JS）里除 0、1px、100% 外，不得出现裸色值、
+ *       裸字号、裸间距、裸时长。一律引用本文件的变量。
+ * ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------------
+   * 1. 中性层（先建灰阶，再上主色与语义色）
+   * -------------------------------------------------------------------------- */
+  --color-page: #F7F8F8;            /* 页面底：比纯白柔和，长时间盯屏不刺眼 */
+  --color-surface: #FFFFFF;         /* 卡片 / 表格底 */
+  --color-surface-muted: #EFF2F3;   /* 次级面板、表头、禁用底 */
+  --color-surface-sunken: #E9EDEE;  /* 凹陷区、代码块底 */
+  --color-border: #E3E7EA;          /* 1px 分隔线（装饰性 hairline，可低对比） */
+  --color-border-strong: #6B7780;   /* 输入框 / 控件描边：对白底 4.59:1，满足 1.4.11 的 3:1 */
+  --color-text: #1A1F24;            /* 主文字，不用纯黑 */
+  --color-text-secondary: #5B6670;  /* 说明、时间、来源 */
+  --color-text-placeholder: #98A2AC;/* 仅 placeholder 与禁用文字 */
+  --color-text-inverse: #FFFFFF;    /* 深底上的文字 */
+  --color-overlay: rgba(16, 24, 40, 0.45); /* 模态遮罩 */
+
+  /* --------------------------------------------------------------------------
+   * 2. 主色（一个）：深蓝机构色，只用于主按钮、选中态、关键数据、焦点环
+   * -------------------------------------------------------------------------- */
+  --color-primary: #175CD3;
+  --color-primary-hover: #1449A8;
+  --color-primary-active: #123C89;
+  --color-primary-soft: #EFF8FF;    /* 选中行底、当前判定步底 */
+  --color-primary-border: #B2DDFF;
+  --color-on-primary: #FFFFFF;
+
+  /* --------------------------------------------------------------------------
+   * 3. 语义四色（状态专用，不得挪作装饰；不加第五个语义色）
+   *    danger  违规 / 失败 / 必须处理
+   *    warning 待确认 / 临界
+   *    success 通过 / 已闭环
+   *    info    提示 / 说明（口径待确认、依据条款链接）
+   * -------------------------------------------------------------------------- */
+  --color-danger: #B42318;
+  --color-danger-hover: #912018;
+  --color-danger-soft: #FEF3F2;
+  --color-danger-border: #FDA29B;
+  --color-on-danger: #FFFFFF;
+
+  --color-warning: #B54708;
+  --color-warning-hover: #93370D;
+  --color-warning-soft: #FFFAEB;
+  --color-warning-border: #FEC84B;
+  --color-on-warning: #FFFFFF;
+
+  --color-success: #067647;
+  --color-success-hover: #055C38;
+  --color-success-soft: #ECFDF3;
+  --color-success-border: #A6F4C5;
+  --color-on-success: #FFFFFF;
+
+  --color-info: #175CD3;
+  --color-info-hover: #1449A8;
+  --color-info-soft: #EFF8FF;
+  --color-info-border: #B2DDFF;
+  --color-on-info: #FFFFFF;
+
+  /* 焦点环：与相邻色 ≥ 3:1（WCAG 1.4.11） */
+  --color-ring: #175CD3;
+  --color-ring-soft: rgba(23, 92, 211, 0.18);
+
+  /* --------------------------------------------------------------------------
+   * 4. 判定结论四值 → 颜色映射（状态色只在这一层绑定语义）
+   *    complete 要素齐备 → success
+   *    missing  要素缺失 → warning
+   *    conflict 来源冲突 → danger
+   *    undetermined 不可判定 → 中性（拒判刻意不作彩色判断，须配图标与文字）
+   * -------------------------------------------------------------------------- */
+  --color-verdict-complete: var(--color-success);
+  --color-verdict-complete-soft: var(--color-success-soft);
+  --color-verdict-missing: var(--color-warning);
+  --color-verdict-missing-soft: var(--color-warning-soft);
+  --color-verdict-conflict: var(--color-danger);
+  --color-verdict-conflict-soft: var(--color-danger-soft);
+  --color-verdict-undetermined: var(--color-text-secondary);
+  --color-verdict-undetermined-soft: var(--color-surface-muted);
+
+  /* --------------------------------------------------------------------------
+   * 5. 字体与排版（中文字体栈不联网加载；字号一律 rem，基数 14）
+   * -------------------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei",
+               system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+  --text-2xs: 0.6875rem;  /* 11px 辅助标记、单位、轴标签 */
+  --text-xs: 0.75rem;     /* 12px 表头、标签、辅助说明 */
+  --text-sm: 0.8125rem;   /* 13px 表格正文、紧凑列表 */
+  --text-base: 0.875rem;  /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem;         /* 16px 区块标题、强调正文 */
+  --text-xl: 1.25rem;     /* 20px 页面内小节标题 */
+  --text-2xl: 1.625rem;   /* 26px 页面主标题 */
+  --text-3xl: 2rem;       /* 32px 概览数字（如本周漏报率读数） */
+
+  --leading-tight: 1.25;    /* 标题 */
+  --leading-normal: 1.5;    /* 正文 */
+  --leading-table: 1.35;    /* 表格单元格 */
+  --leading-number: 1.1;    /* 数字卡片 */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* 数值列对齐：住院天数、耗时 ms、候选条数、漏报率一律等宽数字 */
+  --font-numeric: tabular-nums;
+
+  /* --------------------------------------------------------------------------
+   * 6. 间距栅格（4 为基数，8 为主格）
+   * -------------------------------------------------------------------------- */
+  --space-1: 0.25rem;   /* 4px  图标与文字间距 */
+  --space-2: 0.5rem;    /* 8px  相邻控件、紧凑单元格 */
+  --space-3: 0.75rem;   /* 12px 表单行内间距 */
+  --space-4: 1rem;      /* 16px 卡片内边距、常规区块间距 */
+  --space-5: 1.25rem;   /* 20px 宽松卡片内边距 */
+  --space-6: 1.5rem;    /* 24px 区块之间 */
+  --space-8: 2rem;      /* 32px 大区块之间 */
+  --space-10: 2.5rem;   /* 40px 页面顶部留白 */
+
+  /* --------------------------------------------------------------------------
+   * 7. 圆角与阴影（按钮 6px；分层靠 hairline + 轻阴影，不靠大色块）
+   * -------------------------------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-raised: 0 4px 12px rgba(16, 24, 40, 0.10);
+  --shadow-overlay: 0 12px 32px rgba(16, 24, 40, 0.16);
+  --shadow-focus: 0 0 0 3px var(--color-ring-soft);
+
+  /* --------------------------------------------------------------------------
+   * 8. 动效（四档时长 + 缓动；降级见文件末的 prefers-reduced-motion 块）
+   * -------------------------------------------------------------------------- */
+  --dur-1: 120ms;  /* 按钮、开关、勾选 */
+  --dur-2: 180ms;  /* 悬停、展开、tooltip、判定链方块点亮 */
+  --dur-3: 240ms;  /* 面板、抽屉、弹窗、当前判定步呼吸 */
+  --dur-4: 320ms;  /* 路由切换、视图过渡 */
+
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: ease-in-out;
+
+  /* --------------------------------------------------------------------------
+   * 9. 焦点环规格（禁止 outline: none 了事）
+   * -------------------------------------------------------------------------- */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* --------------------------------------------------------------------------
+   * 10. 布局与密度
+   * -------------------------------------------------------------------------- */
+  --layout-sidebar-width: 240px;
+  --layout-content-max-width: 1280px;
+  --layout-page-padding: var(--space-6);
+  --layout-workbench-max-width: 1600px; /* 三栏工作台比正文宽：候选表格是主角 */
+  --layout-topbar-height: 56px;
+  --layout-chain-width: 16rem;     /* 中栏：判定链进度带（装得下「要素名 + 结论 + 耗时 + 依据」） */
+  --layout-evidence-width: 17.5rem; /* 右栏：要素级证据卡 */
+
+  /* 透明度（骨架屏脉冲、判定步呼吸用；不得拿颜色当透明度） */
+  --opacity-muted: 0.45;
+  --opacity-faint: 0.7;
+
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --control-height-lg: 44px;
+
+  --icon-size-sm: 14px;
+  --icon-size-md: 16px;
+  --icon-size-lg: 20px;
+
+  --table-header-height: 40px;
+  --table-row-height: 36px;
+  --table-row-height-compact: 32px;
+  --table-row-height-interactive: 44px;
+
+  /* --------------------------------------------------------------------------
+   * 11. 层级
+   * -------------------------------------------------------------------------- */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 100;
+  --z-overlay: 1000;
+  --z-toast: 1100;
+}
+
+/* ============================================================================
+ * 降级：用户开启「减少动态效果」时，时长归零，只保留静态状态表达。
+ * 判定链当前步改用「静态实线描边 + 文字『正在判定』」表达，不靠动画承载状态。
+ * ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+}
+
+/* ============================================================================
+ * 深色模式：系统切到深色时整站换一套中性层与语义色。
+ *
+ * 为什么只改**令牌**、不改界面代码：深色不是「另一套界面」，是同一套
+ * 界面的另一组色值。界面代码引用的都是 var(--color-*)，覆盖令牌即整站
+ * 生效 —— 不会出现「某个按钮在深色下还是白底黑字」的漏改。
+ *
+ * 三条约束：
+ *   1. 文字 / 背景对比度 ≥ 4.5:1（WCAG 1.4.3），焦点环 ≥ 3:1（1.4.11）——
+ *      由 scripts/check_contrast.py 逐对实测，不靠眼睛。
+ *   2. 语义四色仍是**同一套语义**（成功还是绿、危险还是红），只是换成
+ *      在深底上够亮的那一档；判定四值 → 颜色的映射关系不变。
+ *   3. --color-on-* 是「实底上的文字」：浅色实底配深字，不是白字。
+ *
+ * 注意：本块在 @media 里，**不进** tokens.json 镜像 —— 导出的周报 / CSV
+ * 是要打印、要贴进材料的文档，一律用浅色那一套。
+ * ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* -- 中性层：底更深、文字更亮，灰阶关系与浅色一一对应 -------------- */
+    --color-page: #10151A;
+    --color-surface: #182027;
+    --color-surface-muted: #212A33;
+    --color-surface-sunken: #0B0F13;
+    --color-border: #2C3740;
+    --color-border-strong: #7B8894;  /* 对 --color-surface 4.54:1，满足 1.4.11 的 3:1 */
+    --color-text: #E7ECF1;
+    --color-text-secondary: #A7B3BE;
+    --color-text-placeholder: #6F7C88;
+    --color-text-inverse: #10151A;
+    --color-overlay: rgba(0, 0, 0, 0.62);
+
+    /* -- 主色：浅底上的深蓝在深色底上不够亮，换成同色相的亮蓝 ----------- */
+    --color-primary: #5B9BFF;
+    --color-primary-hover: #7DB0FF;
+    --color-primary-active: #4A87E8;
+    --color-primary-soft: #16283F;
+    --color-primary-border: #2C5480;
+    --color-on-primary: #06121F;    /* 亮蓝实底上配深字：6.80:1 */
+
+    /* -- 语义四色：同一语义，换深底上够亮的那一档 ---------------------- */
+    --color-danger: #F97066;
+    --color-danger-hover: #FDA29B;
+    --color-danger-soft: #2B1512;
+    --color-danger-border: #7A2A22;
+    --color-on-danger: #1A0A08;     /* 6.91:1 */
+
+    --color-warning: #FDB022;
+    --color-warning-hover: #FEC84B;
+    --color-warning-soft: #2A1D0A;
+    --color-warning-border: #7A5312;
+    --color-on-warning: #1A1004;    /* 10.19:1 */
+
+    --color-success: #47CD89;
+    --color-success-hover: #6FDB9E;
+    --color-success-soft: #0E2419;
+    --color-success-border: #1F5E3C;
+    --color-on-success: #06170E;    /* 9.12:1 */
+
+    --color-info: #5B9BFF;
+    --color-info-hover: #7DB0FF;
+    --color-info-soft: #16283F;
+    --color-info-border: #2C5480;
+    --color-on-info: #06121F;
+
+    /* -- 焦点环：深底上要更亮才看得见 ----------------------------------- */
+    --color-ring: #7DB0FF;
+    --color-ring-soft: rgba(123, 176, 255, 0.26);
+
+    /* -- 阴影：深色下阴影靠描边与层次，不靠压暗 ------------------------ */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.50);
+    --shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.55);
+    --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.65);
+  }
+}

@@ -1,0 +1,164 @@
+$ curl -sN --no-buffer 'http://127.0.0.1:60135/api/stream?limit=40&idle_timeout_s=6'
+# 采集时刻：2026-12-01 16:23:28
+# 判定链实跑：8 条（降级 0 条）
+# —— 以下为该命令的真实终端输出（未编辑）——
+id: 1
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "146075970801fa32#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_诊断视图"], "status": "completed", "step_number": 1}, "duration_ms": 0.9917919524013996, "element": "诊断", "id": 1, "type": "step_done", "verdict": "complete"}
+
+id: 2
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "146075970801fa32#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["LIS_培养视图"], "status": "completed", "step_number": 2}, "duration_ms": 0.225124997086823, "element": "培养", "id": 2, "type": "step_done", "verdict": "undetermined"}
+
+id: 3
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "146075970801fa32#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_手术视图"], "status": "completed", "step_number": 3}, "duration_ms": 0.12808397877961397, "element": "手术", "id": 3, "type": "step_done", "verdict": "undetermined"}
+
+id: 4
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 §6.3.5@v2", "case_key": "146075970801fa32#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_抗菌药物医嘱视图"], "status": "completed", "step_number": 4}, "duration_ms": 0.18862495198845863, "element": "抗菌药物", "id": 4, "type": "step_done", "verdict": "complete"}
+
+id: 5
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "146075970801fa32#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["护理_体温视图"], "status": "completed", "step_number": 5}, "duration_ms": 0.2971249632537365, "element": "体温", "id": 5, "type": "step_done", "verdict": "complete"}
+
+id: 6
+event: candidate_changed
+data: {"basis_ref": "WS/T 312—2023 附录 A.2@v2", "case_key": "146075970801fa32#1", "created_at": "", "data": {"action": "register", "dept_code": "0301", "dept_name": "呼吸内科", "missing_elements": [], "operator": "system", "period": "2026-02", "status": "draft"}, "duration_ms": 0.0, "element": "", "id": 6, "type": "candidate_changed", "verdict": "undetermined"}
+
+id: 7
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "e3a5e8ae39149646#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_诊断视图"], "status": "completed", "step_number": 1}, "duration_ms": 0.36508298944681883, "element": "诊断", "id": 7, "type": "step_done", "verdict": "complete"}
+
+id: 8
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "e3a5e8ae39149646#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["LIS_培养视图"], "status": "completed", "step_number": 2}, "duration_ms": 0.16895798034965992, "element": "培养", "id": 8, "type": "step_done", "verdict": "complete"}
+
+id: 9
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "e3a5e8ae39149646#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_手术视图"], "status": "completed", "step_number": 3}, "duration_ms": 0.08708401583135128, "element": "手术", "id": 9, "type": "step_done", "verdict": "undetermined"}
+
+id: 10
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 §6.3.5@v2", "case_key": "e3a5e8ae39149646#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_抗菌药物医嘱视图"], "status": "completed", "step_number": 4}, "duration_ms": 0.18433306831866503, "element": "抗菌药物", "id": 10, "type": "step_done", "verdict": "complete"}
+
+id: 11
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "e3a5e8ae39149646#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["护理_体温视图"], "status": "completed", "step_number": 5}, "duration_ms": 0.16816600691527128, "element": "体温", "id": 11, "type": "step_done", "verdict": "complete"}
+
+id: 12
+event: candidate_changed
+data: {"basis_ref": "WS/T 312—2023 附录 A.2@v2", "case_key": "e3a5e8ae39149646#1", "created_at": "", "data": {"action": "register", "dept_code": "0501", "dept_name": "消化内科", "missing_elements": [], "operator": "system", "period": "2026-04", "status": "draft"}, "duration_ms": 0.0, "element": "", "id": 12, "type": "candidate_changed", "verdict": "undetermined"}
+
+id: 13
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "475203bff787ca9d#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_诊断视图"], "status": "completed", "step_number": 1}, "duration_ms": 0.31408295035362244, "element": "诊断", "id": 13, "type": "step_done", "verdict": "complete"}
+
+id: 14
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "475203bff787ca9d#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["LIS_培养视图"], "status": "completed", "step_number": 2}, "duration_ms": 0.09779096581041813, "element": "培养", "id": 14, "type": "step_done", "verdict": "complete"}
+
+id: 15
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "475203bff787ca9d#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_手术视图"], "status": "completed", "step_number": 3}, "duration_ms": 0.05962501745671034, "element": "手术", "id": 15, "type": "step_done", "verdict": "undetermined"}
+
+id: 16
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 §6.3.5@v2", "case_key": "475203bff787ca9d#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_抗菌药物医嘱视图"], "status": "completed", "step_number": 4}, "duration_ms": 0.10000006295740604, "element": "抗菌药物", "id": 16, "type": "step_done", "verdict": "complete"}
+
+id: 17
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "475203bff787ca9d#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["护理_体温视图"], "status": "completed", "step_number": 5}, "duration_ms": 0.1652910141274333, "element": "体温", "id": 17, "type": "step_done", "verdict": "complete"}
+
+id: 18
+event: candidate_changed
+data: {"basis_ref": "WS/T 312—2023 附录 A.2@v2", "case_key": "475203bff787ca9d#1", "created_at": "", "data": {"action": "register", "dept_code": "0302", "dept_name": "呼吸与危重症医学科", "missing_elements": [], "operator": "system", "period": "2026-02", "status": "draft"}, "duration_ms": 0.0, "element": "", "id": 18, "type": "candidate_changed", "verdict": "undetermined"}
+
+id: 19
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "a0a370b434320088#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_诊断视图"], "status": "completed", "step_number": 1}, "duration_ms": 3.581875003874302, "element": "诊断", "id": 19, "type": "step_done", "verdict": "complete"}
+
+id: 20
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "a0a370b434320088#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["LIS_培养视图"], "status": "completed", "step_number": 2}, "duration_ms": 0.09366695303469896, "element": "培养", "id": 20, "type": "step_done", "verdict": "complete"}
+
+id: 21
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "a0a370b434320088#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_手术视图"], "status": "completed", "step_number": 3}, "duration_ms": 0.05725002847611904, "element": "手术", "id": 21, "type": "step_done", "verdict": "undetermined"}
+
+id: 22
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 §6.3.5@v2", "case_key": "a0a370b434320088#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_抗菌药物医嘱视图"], "status": "completed", "step_number": 4}, "duration_ms": 0.14704209752380848, "element": "抗菌药物", "id": 22, "type": "step_done", "verdict": "complete"}
+
+id: 23
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "a0a370b434320088#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["护理_体温视图"], "status": "completed", "step_number": 5}, "duration_ms": 0.12320908717811108, "element": "体温", "id": 23, "type": "step_done", "verdict": "complete"}
+
+id: 24
+event: candidate_changed
+data: {"basis_ref": "WS/T 312—2023 附录 A.2@v2", "case_key": "a0a370b434320088#1", "created_at": "", "data": {"action": "register", "dept_code": "0903", "dept_name": "肿瘤科", "missing_elements": [], "operator": "system", "period": "2026-01", "status": "draft"}, "duration_ms": 0.0, "element": "", "id": 24, "type": "candidate_changed", "verdict": "undetermined"}
+
+id: 25
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "45628e8e5d5770b1#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_诊断视图"], "status": "completed", "step_number": 1}, "duration_ms": 0.202000024728477, "element": "诊断", "id": 25, "type": "step_done", "verdict": "complete"}
+
+id: 26
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "45628e8e5d5770b1#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["LIS_培养视图"], "status": "completed", "step_number": 2}, "duration_ms": 0.07524993270635605, "element": "培养", "id": 26, "type": "step_done", "verdict": "complete"}
+
+id: 27
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "45628e8e5d5770b1#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_手术视图"], "status": "completed", "step_number": 3}, "duration_ms": 0.06279104854911566, "element": "手术", "id": 27, "type": "step_done", "verdict": "undetermined"}
+
+id: 28
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 §6.3.5@v2", "case_key": "45628e8e5d5770b1#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_抗菌药物医嘱视图"], "status": "completed", "step_number": 4}, "duration_ms": 0.1242499565705657, "element": "抗菌药物", "id": 28, "type": "step_done", "verdict": "complete"}
+
+id: 29
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "45628e8e5d5770b1#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["护理_体温视图"], "status": "completed", "step_number": 5}, "duration_ms": 0.12629094999283552, "element": "体温", "id": 29, "type": "step_done", "verdict": "complete"}
+
+id: 30
+event: candidate_changed
+data: {"basis_ref": "WS/T 312—2023 附录 A.2@v2", "case_key": "45628e8e5d5770b1#1", "created_at": "", "data": {"action": "register", "dept_code": "0301", "dept_name": "呼吸内科", "missing_elements": [], "operator": "system", "period": "2026-04", "status": "draft"}, "duration_ms": 0.0, "element": "", "id": 30, "type": "candidate_changed", "verdict": "undetermined"}
+
+id: 31
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "2343d3d7663b3149#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_诊断视图"], "status": "completed", "step_number": 1}, "duration_ms": 0.1727089984342456, "element": "诊断", "id": 31, "type": "step_done", "verdict": "complete"}
+
+id: 32
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "2343d3d7663b3149#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["LIS_培养视图"], "status": "completed", "step_number": 2}, "duration_ms": 0.05995796527713537, "element": "培养", "id": 32, "type": "step_done", "verdict": "complete"}
+
+id: 33
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "2343d3d7663b3149#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_手术视图"], "status": "completed", "step_number": 3}, "duration_ms": 0.040665967389941216, "element": "手术", "id": 33, "type": "step_done", "verdict": "undetermined"}
+
+id: 34
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 §6.3.5@v2", "case_key": "2343d3d7663b3149#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_抗菌药物医嘱视图"], "status": "completed", "step_number": 4}, "duration_ms": 0.12316601350903511, "element": "抗菌药物", "id": 34, "type": "step_done", "verdict": "complete"}
+
+id: 35
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "2343d3d7663b3149#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["护理_体温视图"], "status": "completed", "step_number": 5}, "duration_ms": 0.09004108142107725, "element": "体温", "id": 35, "type": "step_done", "verdict": "complete"}
+
+id: 36
+event: candidate_changed
+data: {"basis_ref": "WS/T 312—2023 附录 A.2@v2", "case_key": "2343d3d7663b3149#1", "created_at": "", "data": {"action": "register", "dept_code": "0302", "dept_name": "呼吸与危重症医学科", "missing_elements": [], "operator": "system", "period": "2026-01", "status": "draft"}, "duration_ms": 0.0, "element": "", "id": 36, "type": "candidate_changed", "verdict": "undetermined"}
+
+id: 37
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "d09f4ba69b7f2b12#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_诊断视图"], "status": "completed", "step_number": 1}, "duration_ms": 0.1344160409644246, "element": "诊断", "id": 37, "type": "step_done", "verdict": "complete"}
+
+id: 38
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.2@v2", "case_key": "d09f4ba69b7f2b12#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["LIS_培养视图"], "status": "completed", "step_number": 2}, "duration_ms": 0.05529099144041538, "element": "培养", "id": 38, "type": "step_done", "verdict": "undetermined"}
+
+id: 39
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 附录 A.2.1@v2", "case_key": "d09f4ba69b7f2b12#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_手术视图"], "status": "completed", "step_number": 3}, "duration_ms": 0.03945804201066494, "element": "手术", "id": 39, "type": "step_done", "verdict": "undetermined"}
+
+id: 40
+event: step_done
+data: {"basis_ref": "WS/T 312—2023 §6.3.5@v2", "case_key": "d09f4ba69b7f2b12#1", "created_at": "", "data": {"error_code": "", "rule_version": "v2", "source_views": ["HIS_抗菌药物医嘱视图"], "status": "completed", "step_number": 4}, "duration_ms": 0.06633298471570015, "element": "抗菌药物", "id": 40, "type": "step_done", "verdict": "complete"}
+

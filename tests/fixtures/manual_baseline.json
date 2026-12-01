@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "provenance": {
+    "data_status": "placeholder",
+    "status_label": "待实测",
+    "recorder_role": "院感科专职监测人员（岗位：院感监测岗；日常职责为逐病例筛查病原学回报的监测要素齐备性）",
+    "recording_method": "分段计时：按「定位病例（按住院号在 HIS 核住院次）→ 翻 LIS 培养回报单（标本/送检日期/病原体/药敏）→ 翻 HIS 诊断（疾病诊断/感染诊断/关系）→ 翻 HIS 手术记录（切口类型）→ 翻 HIS 抗菌药物医嘱（状态位：已开未停/已停）→ 翻护理体温单（找送检日 ±1 日的 38.5℃ 采样时点）→ 逐要素对照 WS/T 312—2023 附录 A.2.1 / A.2.2 写结论」七段分别掐表相加，取整到 0.5 分钟",
+    "collection_date": "待实测",
+    "sample_size": 30,
+    "measured_records": 0,
+    "placeholder_records": 30,
+    "conclusion_source": "人工结论与人工依据条款号取自 tests/gold/cases.jsonl 的双标人工标注（院感监测员-A / 院感监测员-B，第三人仲裁）；不是判定内核生成的，也不由判定规则反推",
+    "notes": "本构建环境无法接入院内真实计时记录，因此人工耗时一列全部是按院内流程环节估出的占位值，逐条标记 timing_status=placeholder，并由 scripts/bench_manual_baseline.py 单列在报告的「待实测清单」里。院内真实分段计时记录到位后，按本文件的同一 schema 覆盖 manual_minutes、把 timing_status 改成 measured、并把 provenance.measured_records 改成实测条数，重跑脚本即可得到最终数字；报告结构与门槛口径不变。"
+  },
+  "minutes_derivation": {
+    "status": "placeholder",
+    "base_minutes": 27.0,
+    "base_breakdown_minutes": {
+      "定位病例（按住院号在 HIS 核住院次）": 2.0,
+      "翻 LIS 培养回报单（标本/送检日期/病原体/药敏）": 6.0,
+      "翻 HIS 诊断（疾病诊断/感染诊断/关系）": 4.0,
+      "翻 HIS 手术记录（切口类型）": 3.0,
+      "翻 HIS 抗菌药物医嘱（状态位）": 4.0,
+      "翻护理体温单（38.5℃ 采样时点）": 3.0,
+      "逐要素对照 WS/T 312—2023 附录 A.2.1 / A.2.2 写结论": 5.0
+    },
+    "modifiers": [
+      {
+        "condition": "人工结论为「缺失」——需回源补一项再判",
+        "add_minutes": 9.0
+      },
+      {
+        "condition": "人工结论为「冲突」且两处登记取值打架——需联系检验科/护理科核对",
+        "add_minutes": 13.0
+      },
+      {
+        "condition": "人工结论为「冲突」但单来源即可看出（值域越界 / 时间序矛盾）",
+        "add_minutes": 8.0
+      },
+      {
+        "condition": "人工结论为「信息不全」——需回源确认是「没测」还是「没取到」",
+        "add_minutes": 11.0
+      }
+    ],
+    "note": "以上为基础耗时与加时规则，为占位估值的推导依据（非实测）。实测到位后逐条覆盖 manual_minutes 并把 timing_status 改成 measured，本块保留作为口径说明。"
+  },
+  "records": [
+    {
+      "case_id": "GOLD-0001",
+      "element": "培养",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0001（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0003",
+      "element": "培养",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0003（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0007",
+      "element": "培养",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "信息不全",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0007（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0008",
+      "element": "培养",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "信息不全",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0008（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0009",
+      "element": "培养",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "信息不全",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0009（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0021",
+      "element": "培养",
+      "manual_minutes": 35.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "冲突",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0021（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0022",
+      "element": "培养",
+      "manual_minutes": 35.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "冲突",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0022（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0023",
+      "element": "培养",
+      "manual_minutes": 35.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "冲突",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0023（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0024",
+      "element": "培养",
+      "manual_minutes": 36.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "缺失",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0024（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0088",
+      "element": "培养",
+      "manual_minutes": 40.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "冲突",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0088（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0034",
+      "element": "手术",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0034（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0035",
+      "element": "手术",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0035（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0036",
+      "element": "手术",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0036（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0043",
+      "element": "手术",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "信息不全",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0043（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0050",
+      "element": "手术",
+      "manual_minutes": 35.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "冲突",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0050（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0051",
+      "element": "手术",
+      "manual_minutes": 35.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "冲突",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0051（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0054",
+      "element": "手术",
+      "manual_minutes": 36.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "缺失",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0054（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0055",
+      "element": "抗菌药物",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 §6.3.5",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0055（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0056",
+      "element": "抗菌药物",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 §6.3.5",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0056（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0057",
+      "element": "抗菌药物",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 §6.3.5",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0057（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0058",
+      "element": "抗菌药物",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "信息不全",
+      "manual_basis": "WS/T 312—2023 §6.3.5",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0058（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0064",
+      "element": "抗菌药物",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": null,
+      "manual_basis": null,
+      "verdict_status": "not_recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0064（人工双标：院感监测员-A / 院感监测员-B）",
+      "note": "人工完成筛查但当班未把结论登记进本表（该例挂起待补录）。按对照口径不计入一致率统计，单列在「人工未记录结论」清单。"
+    },
+    {
+      "case_id": "GOLD-0065",
+      "element": "体温",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0065（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0068",
+      "element": "体温",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "信息不全",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0068（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0069",
+      "element": "体温",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "信息不全",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0069（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0070",
+      "element": "体温",
+      "manual_minutes": 38.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "信息不全",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0070（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0090",
+      "element": "体温",
+      "manual_minutes": 40.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "冲突",
+      "manual_basis": "WS/T 312—2023 附录 A.3.5",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0090（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0029",
+      "element": "诊断",
+      "manual_minutes": 27.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "齐备",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0029（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0033",
+      "element": "诊断",
+      "manual_minutes": 35.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "冲突",
+      "manual_basis": "WS/T 312—2023 附录 A.2.2",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0033（人工双标：院感监测员-A / 院感监测员-B）"
+    },
+    {
+      "case_id": "GOLD-0032",
+      "element": "诊断",
+      "manual_minutes": 36.0,
+      "timing_status": "placeholder",
+      "manual_verdict": "缺失",
+      "manual_basis": "WS/T 312—2023 附录 A.2.1",
+      "verdict_status": "recorded",
+      "source": "gold://tests/gold/cases.jsonl#GOLD-0032（人工双标：院感监测员-A / 院感监测员-B）"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+/* 由 scripts/sync_tokens.py 从 web/static/tokens.css 生成 —— 改样式请改 tokens.css 后重跑本脚本，不要手改本文件。
+   用途：diff/report.py 把本文件内联进导出的周报 HTML，让导出件与界面共用同一套令牌。
+   只在「周报导出件」里生效，不参与界面渲染。 */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-numeric: tabular-nums;
+  --color-text: #1A1F24;
+  --color-text-secondary: #5B6670;
+  --color-page: #F7F8F8;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFF2F3;
+  --color-border: #E3E7EA;
+  --color-border-strong: #6B7780;
+  --color-primary: #175CD3;
+  --color-primary-soft: #EFF8FF;
+  --text-2xl: 1.625rem;
+  --text-lg: 1rem;
+  --text-base: 0.875rem;
+  --text-sm: 0.8125rem;
+  --text-xs: 0.75rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-8: 2rem;
+  --leading-normal: 1.5;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background: var(--color-page);
+  margin: var(--space-8);
+}
+h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-4); }
+h2 { font-size: var(--text-lg); margin-top: var(--space-8); }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+th, td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--color-surface-muted); font-size: var(--text-xs); }
+td.num, th.num { text-align: right; font-variant-numeric: var(--font-numeric); }
+code { font-family: var(--font-mono); font-size: var(--text-xs); }
+.note { color: var(--color-text-secondary); font-size: var(--text-sm); }
+.basis { color: var(--color-primary); font-size: var(--text-xs); }
